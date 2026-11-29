@@ -3,7 +3,7 @@
 var D=864e5;
 function id(){return "x"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function iso(n){var d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
-var DEFAULT_TPL="السلام عليكم أ. {الكاتب}،\nهذه روابط النشر الجديدة لكتاب «{الكتاب}»:\n\n{الروابط}\n\nمع التحية،\nفريق التسويق";
+var DEFAULT_TPL="السلام عليكم أ. {المؤلف}،\nهذه روابط النشر الجديدة لكتاب «{الكتاب}»:\n\n{الروابط}\n\nمع التحية،\nفريق التسويق";
 var S={authors:[],marketers:[],books:[],links:[],template:DEFAULT_TPL};
 var FB=null, SAVED=null, ENTRY_URL=new URL("index.html",location.href).href;
 var UI={tab:"today",open:{},showArch:false,showArchM:false,month:0};
@@ -103,8 +103,8 @@ function checks(b){
 }
 function nextStep(b){
   var st=stage(b), n=count(b.id,"","pending"), c;
-  if(st===0)return !b.authorId?"اختاري الكاتب":!b.mk.length?"كلّفي المسوقين":"تبدأ "+day(b.start);
-  if(st===1)return n?"أرسلي "+(n===1?"رابطًا واحدًا":n===2?"رابطين":n+" روابط")+" للكاتب":behind(b).length?"بانتظار "+behind(b).length+" من المسوقين":"اكتمل المطلوب";
+  if(st===0)return !b.authorId?"اختاري المؤلف":!b.mk.length?"كلّفي المسوقين":"تبدأ "+day(b.start);
+  if(st===1)return n?"أرسلي "+(n===1?"رابطًا واحدًا":n===2?"رابطين":n+" روابط")+" للمؤلف":behind(b).length?"بانتظار "+behind(b).length+" من المسوقين":"اكتمل المطلوب";
   if(st===2){c=checks(b);return !c.links?"أرسلي الروابط الباقية":!c.pay?"حوّلي المستحقات":"اكتمل الإقفال"}
   return "";
 }
@@ -152,7 +152,7 @@ function message(b){
     var p=plat(l.url)||"أخرى"; if(!groups[p]){groups[p]=[];order.push(p)} groups[p].push(l.url);
   });
   var body=order.map(function(p){return p+":\n"+groups[p].join("\n")}).join("\n\n");
-  return S.template.split("{الكاتب}").join(A(b).name).split("{الكتاب}").join(b.title).split("{الروابط}").join(body);
+  return S.template.split("{المؤلف}").join(A(b).name).split("{الكاتب}").join(A(b).name).split("{الكتاب}").join(b.title).split("{الروابط}").join(body);
 }
 function addrText(b){
   var ms=b.mk.map(M).filter(Boolean);
@@ -184,34 +184,39 @@ function remind(b,m){
 
 /* ---------- requests from the agency site ---------- */
 var R={svc:[],join:[]}, RQ_LOADED=false, stopReqs=[];
-var RSTATE={new:["wait","جديد"],approved:["good","مقبول"],rejected:["bad","مرفوض"]};
-function newReqs(){return R.svc.filter(function(r){return r.state==="new"}).length+R.join.filter(function(r){return r.state==="new"}).length}
+/* مراحل طلب الخدمة (نفسها في لوحة الوكالة والحاسبة): القبول والرفض من لوحة الوكالة، والتسعير في الحاسبة،
+   وهنا يتجهّز الطلب: «قيد التجهيز» يعني العميل وافق على السعر، فتضيفين الكتاب وتكلّفين المسوقين. */
+var RSTATE={new:["wait","جديد"],approved:["good","مقبول"],rejected:["bad","مرفوض"],pricing:["plain","بالتسعير"],prep:["wait","قيد التجهيز"],done:["good","مكتمل"],refused:["bad","العميل اعتذر"]};
+function stageOf(d){return d.stage||(d.state==="rejected"?"rejected":d.state==="approved"?"prep":d.agencyOk?"pricing":"new")}
+function readyReq(r){return r.stage==="prep"&&!r.bookId&&!r.prepDone}
+function newReqs(){return R.svc.filter(readyReq).length+R.join.filter(function(r){return r.state==="new"}).length}
 function reqSummary(){
-  var a=R.svc.filter(function(r){return r.state==="new"}).length, b=R.join.filter(function(r){return r.state==="new"}).length;
-  return [a?a+" طلب خدمة":"", b?b+" طلب انضمام مسوق":""].filter(Boolean).join(" · ");
+  var a=R.svc.filter(readyReq).length, b=R.join.filter(function(r){return r.state==="new"}).length;
+  return [a?a+" طلب جاهز للتجهيز":"", b?b+" طلب انضمام مسوق":""].filter(Boolean).join(" · ");
 }
 var rdf=new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
 function kv(rows){return '<dl class="kv">'+rows.filter(function(x){return x[1]!==undefined&&x[1]!==null&&String(x[1]).trim()!==""}).map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>'}).join("")+'</dl>'}
 function rpill(st){var x=RSTATE[st]||["plain",st||"—"];return '<span class="pill '+x[0]+'">'+x[1]+'</span>'}
 function svcCard(r){
-  var sum='<span class="s-name">'+esc(r.name)+'<small>'+(r.book?'«'+esc(r.book)+'» · ':'')+esc(r.who||"")+'</small></span><span class="s-meta">'+rpill(r.state)+'<span class="hint">'+rdf.format(r.at)+'</span></span>';
-  var body=kv([["الصفة",r.who],["الجوال",r.phone],["البريد",r.email],["الكتاب",r.book],["النوع",r.genre],["حالة الكتاب",r.status],["الموعد المهم",r.date],["يُباع في",r.where],["رابط",r.link],
-    ["الخدمات",(r.picks||[]).concat((r.services||[]).map(function(x){return x.s})).join("، ")],["الحملة الجاهزة",r.pkg],["الميزانية",r.budget],["تفاصيل",r.notes]].concat((r.services||[]).filter(function(x){return x.d}).map(function(x){return ["تفاصيل «"+x.s+"»",x.d]})).concat((r.answers||[]).map(function(a){return [a.l,a.v]})).concat([["ملاحظة الوكالة",r.adminNote]]));
+  var st=stageOf(r);
+  var rno=String(r.id||"").slice(0,6).toUpperCase();
+  var sum='<span class="s-name"><span class="rref">#'+esc(rno)+'</span>'+esc(r.name)+'<small>'+(r.book?'«'+esc(r.book)+'» · ':'')+esc(r.who||"")+'</small></span><span class="s-meta">'+rpill(st)+'<span class="hint">'+rdf.format(r.at)+'</span></span>';
+  var body=kv([["رقم الطلب","#"+rno],["الصفة",r.who],["الجوال",r.phone],["البريد",r.email],["الكتاب",r.book],["النوع",r.genre],["حالة الكتاب",r.status],["الموعد المهم",r.date],["يُباع في",r.where],["رابط",r.link],
+    ["الخدمات",(r.picks||[]).concat((r.services||[]).map(function(x){return x.s})).join("، ")],["الحملة الجاهزة",r.pkg],["الميزانية",r.budget],["السعر المتفق عليه",r.quote&&r.quote.price?Math.round(r.quote.price).toLocaleString("en-US")+" ر.س":""],["تفاصيل",r.notes]].concat((r.services||[]).filter(function(x){return x.d}).map(function(x){return ["تفاصيل «"+x.s+"»",x.d]})).concat((r.answers||[]).map(function(a){return [a.l,a.v]})).concat([["ملاحظة الوكالة",r.adminNote]]));
   var hi="السلام عليكم "+r.name+"،\nوصلنا طلبك"+(r.book?" لكتاب «"+r.book+"»":"")+" من موقع وكالة ورق.";
   var acts='<div class="acts">'+(r.phone?walink(wa(r.phone,hi),"مراسلة بالواتساب","واتساب"):'');
-  if(r.state==="new")acts+='<button type="button" class="small primary" data-act="rq-ok" data-id="'+r.id+'">'+ico("check")+'موافقة</button>'+
-    '<button type="button" class="small danger" data-act="rq-no" data-id="'+r.id+'">رفض</button>';
-  else{
-    if(r.state==="approved"&&r.bookId&&B(r.bookId))acts+='<button type="button" class="small" data-act="file" data-id="'+r.bookId+'">'+ico("book")+'فتح الكتاب</button>';
-    acts+='<button type="button" class="small danger" data-act="rq-del" data-id="'+r.id+'">'+ico("trash")+'حذف</button>';
-  }
+  if(st==="pricing")acts+='<a class="btn small primary" href="calc.html?req='+encodeURIComponent(r.id)+'">'+ico("money")+'سعّري في الحاسبة</a>';
+  if(readyReq(r))acts+='<button type="button" class="small primary" data-act="rq-ok" data-id="'+r.id+'">'+ico("check")+'أضيفي الكتاب وكلّفي المسوقين</button>';
+  if(r.bookId&&B(r.bookId))acts+='<button type="button" class="small" data-act="file" data-id="'+r.bookId+'">'+ico("book")+'فتح الكتاب</button>';
+  if(st!=="new"&&st!=="pricing")acts+='<button type="button" class="small danger" data-act="rq-del" data-id="'+r.id+'">'+ico("trash")+'حذف</button>';
   acts+='</div>';
-  if(r.state==="new")acts+='<p class="hint">الموافقة تضيف '+(r.who==="دار نشر"?"الدار":"الكاتب")+' في «الكتّاب» والكتاب في «الكتب» كحملة جديدة تكلّفين لها المسوقين.</p>';
+  if(readyReq(r))acts+='<p class="hint">العميل وافق على السعر. الزر يضيف '+(r.who==="دار نشر"?"الدار":"المؤلف")+' في «المؤلفون» والكتاب في «الكتب» كحملة تكلّفين لها المسوقين.</p>';
+  else if(st==="new")acts+='<p class="hint">القبول والرفض من لوحة الوكالة، وبعدها يتسعّر في الحاسبة.</p>';
   return det("rq"+r.id,sum,body+acts);
 }
 function joinCard(r){
   var sum='<span class="s-name">'+esc(r.name)+'<small class="ltr">'+esc(r.handle)+'</small></span><span class="s-meta">'+rpill(r.state)+'<span class="hint">'+rdf.format(r.at)+'</span></span>';
-  var body=kv([["الحساب",r.handle],["الجوال",r.phone],["المنصات",(r.platforms||[]).join("، ")],["نوع الكتب",r.genre],["متوسط المشاهدات",r.views],["السعر للمقطع",r.price?r.price+" ريال":""],["رخصة موثوق",r.license],["ملاحظة الوكالة",r.adminNote]]);
+  var body=kv([["الحساب",r.handle],["الجوال",r.phone],["المنصات",(r.platforms||[]).join("، ")],["نوع الكتب",r.genre],["متوسط المشاهدات",r.views],["السعر للمقطع",r.price?r.price+" ريال":""],["رخصة موثوق",r.license]].concat((r.answers||[]).map(function(a){return [a.l,a.v]})).concat([["ملاحظة الوكالة",r.adminNote]]));
   var acts='<div class="acts">'+(r.phone?walink(wa(r.phone,"أهلًا "+r.name+"،\nوصلنا طلب انضمامك لشبكة مسوقي وكالة ورق."),"مراسلة بالواتساب","واتساب"):'');
   if(r.state==="new")acts+='<button type="button" class="small primary" data-act="jq-ok" data-id="'+r.id+'">'+ico("check")+'موافقة</button>'+
     '<button type="button" class="small danger" data-act="jq-no" data-id="'+r.id+'">رفض</button>';
@@ -225,9 +230,10 @@ function joinCard(r){
 }
 function pRequests(){
   if(!RQ_LOADED)return '<p class="empty">جارٍ تحميل الطلبات…</p>';
-  var ns=R.svc.filter(function(r){return r.state==="new"}), nj=R.join.filter(function(r){return r.state==="new"});
-  var old=R.svc.filter(function(r){return r.state!=="new"}).map(function(r){return {r:r,k:"s"}}).concat(R.join.filter(function(r){return r.state!=="new"}).map(function(r){return {r:r,k:"j"}})).sort(function(a,b){return b.r.at-a.r.at});
-  var h='<section class="sec"><h2>'+ico("book")+'طلبات خدمة جديدة</h2>'+(ns.length?'<div class="files">'+ns.map(svcCard).join("")+'</div>':'<p class="empty">'+ico("check")+'لا توجد طلبات خدمة جديدة.</p>')+'</section>';
+  var ns=R.svc.filter(readyReq), np=R.svc.filter(function(r){return stageOf(r)==="pricing"}), nj=R.join.filter(function(r){return r.state==="new"});
+  var old=R.svc.filter(function(r){return !readyReq(r)&&stageOf(r)!=="pricing"}).map(function(r){return {r:r,k:"s"}}).concat(R.join.filter(function(r){return r.state!=="new"}).map(function(r){return {r:r,k:"j"}})).sort(function(a,b){return b.r.at-a.r.at});
+  var h='<section class="sec"><h2>'+ico("book")+'جاهزة للتجهيز</h2>'+(ns.length?'<div class="files">'+ns.map(svcCard).join("")+'</div>':'<p class="empty">'+ico("check")+'ما فيه طلبات وافق أصحابها على السعر وتنتظر التجهيز.</p>')+'</section>';
+  if(np.length)h+='<section class="sec"><h2>'+ico("money")+'بالتسعير</h2><div class="files">'+np.map(svcCard).join("")+'</div></section>';
   h+='<section class="sec"><h2>'+ico("users")+'طلبات انضمام مسوقين</h2>'+(nj.length?'<div class="files">'+nj.map(joinCard).join("")+'</div>':'<p class="empty">'+ico("check")+'لا توجد طلبات انضمام جديدة.</p>')+'</section>';
   if(old.length)h+='<section class="sec">'+det("rq-old",'<span class="s-name">الطلبات السابقة</span><span class="s-meta"><span class="pill plain">'+old.length+'</span></span>',
     '<div class="files">'+old.map(function(x){return x.k==="s"?svcCard(x.r):joinCard(x.r)}).join("")+'</div>',"sub tool")+'</section>';
@@ -241,19 +247,19 @@ function approveSvc(r){
   if(!au){au={id:id(),name:nm,phone:r.phone||""};S.authors.push(au)}
   else if(!au.phone&&r.phone)au.phone=r.phone;
   if(!String(r.book||"").trim()){
-    r.state="approved";
-    reqDone(FB.commit([{t:"set",c:"authors",id:au.id,data:JSON.parse(JSON.stringify(au))}]).then(function(){return FB.setReq("requests",r.id,{state:"approved"})}),"قُبل الطلب وأُضيف «"+au.name+"» في الكتّاب. الطلب ما فيه عنوان كتاب، أضيفيه من ملف الكاتب.");
+    r.prepDone=true;
+    reqDone(FB.commit([{t:"set",c:"authors",id:au.id,data:JSON.parse(JSON.stringify(au))}]).then(function(){return FB.setReq("requests",r.id,{prepDone:true})}),"قُبل الطلب وأُضيف «"+au.name+"» في المؤلفون. الطلب ما فيه عنوان كتاب، أضيفيه من ملف المؤلف.");
     UI.tab="authors";UI.open[au.id]=true;render();return;
   }
   var bk=S.books.find(function(b){return b.authorId===au.id&&b.title.trim()===r.book.trim()&&!b.archived});
   if(!bk){bk={id:id(),title:r.book.trim(),authorId:au.id,start:iso(0),end:iso(30),target:1,mk:[],archived:false,reportSent:false,pay:{}};S.books.unshift(bk)}
-  r.state="approved";r.bookId=bk.id;
-  reqDone(FB.commit([{t:"set",c:"authors",id:au.id,data:JSON.parse(JSON.stringify(au))},{t:"set",c:"books",id:bk.id,data:JSON.parse(JSON.stringify(bk))}]).then(function(){return FB.setReq("requests",r.id,{state:"approved",bookId:bk.id})}),"قُبل الطلب وأُضيف «"+bk.title+"» في الكتب. كلّفي المسوقين.");
+  r.bookId=bk.id;
+  reqDone(FB.commit([{t:"set",c:"authors",id:au.id,data:JSON.parse(JSON.stringify(au))},{t:"set",c:"books",id:bk.id,data:JSON.parse(JSON.stringify(bk))}]).then(function(){return FB.setReq("requests",r.id,{bookId:bk.id})}),"قُبل الطلب وأُضيف «"+bk.title+"» في الكتب. كلّفي المسوقين.");
   UI.tab="books";UI.open[bk.id]=true;render();
 }
 function approveJoin(r){
   var h=String(r.handle||"").trim(), ex=S.marketers.find(function(m){return m.name.trim()===r.name.trim()});
-  var notes=["انضم عبر موقع الوكالة.",r.genre?"نوع الكتب: "+r.genre:"",r.views?"متوسط المشاهدات: "+r.views:"",r.price?"السعر للمقطع: "+r.price+" ريال":"",r.license?"رخصة موثوق: "+r.license:""].filter(Boolean).join("\n");
+  var notes=["انضم عبر موقع الوكالة.",r.genre?"نوع الكتب: "+r.genre:"",r.views?"متوسط المشاهدات: "+r.views:"",r.price?"السعر للمقطع: "+r.price+" ريال":"",r.license?"رخصة موثوق: "+r.license:""].concat((r.answers||[]).map(function(a){return a.l+": "+a.v})).filter(Boolean).join("\n");
   var m=ex||{id:id(),name:r.name.trim(),phone:r.phone||"",accounts:[],code:newCode(),active:true,address:"",iban:"",notes:""};
   m.accounts=m.accounts||[];
   (r.platforms||[]).forEach(function(p){if(PNAMES.indexOf(p)>-1&&!m.accounts.some(function(a){return a.p===p&&clean(a.h)===clean(h)}))m.accounts.push({p:p,h:h})});
@@ -265,7 +271,7 @@ function approveJoin(r){
 }
 
 /* ---------- manager ---------- */
-var TABS=[["today","اليوم","today"],["requests","الطلبات","bell"],["books","الكتب","book"],["marketers","المسوقون","users"],["authors","الكتّاب","pen"],["reports","تقاريري","chart"],["settings","الإعدادات","gear"]];
+var TABS=[["today","اليوم","today"],["requests","الطلبات","bell"],["books","الكتب","book"],["marketers","المسوقون","users"],["authors","المؤلفون","pen"],["reports","تقاريري","chart"],["settings","الإعدادات","gear"]];
 function render(){
   S.books.forEach(function(b){
     if(b.archived||b.autoDone||stage(b)!==2)return;
@@ -372,7 +378,7 @@ function pToday(){
       ibtn("check","تم التحويل","paid",'data-id="'+x.b.id+'" data-m="'+x.m.id+'"',"primary")+'</span></div>';
   }).join("")+'</div></section>';
   if(!S.books.length)h+='<section class="sec card"><h2>البداية</h2><ol class="guide">'+
-    [[S.marketers.length,"users","أضيفي المسوقين","marketers"],[S.authors.length,"pen","أضيفي كاتبًا","authors"],[0,"book","أضيفي كتابًا وكلّفي مسوقيه","books"]].map(function(g){
+    [[S.marketers.length,"users","أضيفي المسوقين","marketers"],[S.authors.length,"pen","أضيفي مؤلفًا","authors"],[0,"book","أضيفي كتابًا وكلّفي مسوقيه","books"]].map(function(g){
       return '<li><span class="dot '+(g[0]?"good":"wait")+'"></span><button type="button" class="small" data-act="goto" data-tab="'+g[3]+'">'+ico(g[1])+g[2]+'</button></li>';
     }).join("")+'</ol></section>';
   else if(!nb.length&&!du.length&&!soon.length&&!closing.length&&!newReqs())h+='<p class="empty">'+ico("check")+'لا يوجد شيء يحتاجك الآن.</p>';
@@ -405,16 +411,16 @@ function assignAdd(b){
 }
 function sendBox(b){
   var a=A(b);
-  if(!count(b.id,"","pending"))return '<h4>رسالة الكاتب</h4><p class="hint">لا روابط جديدة للإرسال.</p>';
-  return '<h4>رسالة الكاتب</h4><section class="send"><textarea id="send-'+b.id+'" readonly aria-label="رسالة الكاتب">'+esc(message(b))+'</textarea>'+
+  if(!count(b.id,"","pending"))return '<h4>رسالة المؤلف</h4><p class="hint">لا روابط جديدة للإرسال.</p>';
+  return '<h4>رسالة المؤلف</h4><section class="send"><textarea id="send-'+b.id+'" readonly aria-label="رسالة المؤلف">'+esc(message(b))+'</textarea>'+
     '<div class="acts"><button type="button" class="small" data-act="copy-msg" data-id="'+b.id+'">'+ico("copy")+'نسخ</button>'+
-    (a.phone?walink(wa(a.phone,message(b)),"واتساب الكاتب","واتساب"):'')+
+    (a.phone?walink(wa(a.phone,message(b)),"واتساب المؤلف","واتساب"):'')+
     '<button type="button" class="small primary" data-act="mark" data-id="'+b.id+'">'+ico("check")+'تم الإرسال</button></div></section>';
 }
 function dataForm(b){
   return '<div class="bar">'+
     '<div><label for="bt-'+b.id+'">العنوان</label><input id="bt-'+b.id+'" data-bf="title" data-bid="'+b.id+'" value="'+esc(b.title)+'"></div>'+
-    '<div><label for="ba-'+b.id+'">الكاتب</label><select id="ba-'+b.id+'" data-bf="authorId" data-bid="'+b.id+'"><option value="">اختاري</option>'+
+    '<div><label for="ba-'+b.id+'">المؤلف</label><select id="ba-'+b.id+'" data-bf="authorId" data-bid="'+b.id+'"><option value="">اختاري</option>'+
       S.authors.map(function(a){return '<option value="'+a.id+'"'+(a.id===b.authorId?" selected":"")+'>'+esc(a.name)+'</option>'}).join("")+'</select></div>'+
     '<div><label for="bs-'+b.id+'">البداية</label><input type="date" id="bs-'+b.id+'" data-bf="start" data-bid="'+b.id+'" value="'+esc(b.start||"")+'"></div>'+
     '<div><label for="be-'+b.id+'">النهاية</label><input type="date" id="be-'+b.id+'" data-bf="end" data-bid="'+b.id+'" value="'+esc(b.end||"")+'"></div>'+
@@ -423,7 +429,7 @@ function dataForm(b){
 function pBooks(){
   var list=S.books.filter(function(b){return !b.archived||UI.showArch}).sort(function(a,b){return stage(a)===stage(b)?0:[1,0,2,3][stage(a)]-[1,0,2,3][stage(b)]});
   var arch=S.books.filter(function(b){return b.archived}).length;
-  var h=search("books","ابحثي بعنوان الكتاب أو الكاتب")+'<div class="files">'+list.map(function(b){
+  var h=search("books","ابحثي بعنوان الكتاب أو المؤلف")+'<div class="files">'+list.map(function(b){
     var st=stage(b), d=left(b), pend=count(b.id,"","pending"), c=checks(b), ns=nextStep(b);
     var sum='<span class="s-name">'+esc(b.title)+'<small>'+esc(A(b).name)+'</small></span><span class="s-meta">'+
       (pend?'<span class="pill wait">'+ico("link")+pend+'</span>':'')+
@@ -440,9 +446,9 @@ function pBooks(){
     }
     if(b.mk.length){
       var miss=b.mk.map(M).filter(function(m){return m&&!m.address}).length, au=A(b);
-      body+='<h4>عناوين المسوقين للكاتب</h4><p class="hint">'+(miss?ico("warn")+miss+' من '+b.mk.length+' بدون عنوان. أضيفيه من ملف المسوق.':'جاهزة لإرسالها للكاتب لشحن النسخ.')+'</p>'+
+      body+='<h4>عناوين المسوقين للمؤلف</h4><p class="hint">'+(miss?ico("warn")+miss+' من '+b.mk.length+' بدون عنوان. أضيفيه من ملف المسوق.':'جاهزة لإرسالها للمؤلف لشحن النسخ.')+'</p>'+
         '<div class="acts"><button type="button" class="small" data-act="addr-copy" data-id="'+b.id+'">'+ico("copy")+'نسخ العناوين</button>'+
-        (au.phone?walink(wa(au.phone,addrText(b)),"إرسال العناوين للكاتب بالواتساب","للكاتب"):'')+'</div>';
+        (au.phone?walink(wa(au.phone,addrText(b)),"إرسال العناوين للمؤلف بالواتساب","للمؤلف"):'')+'</div>';
     }
     body+='<div class="acts end"><button type="button" class="small" data-act="report" data-id="'+b.id+'">'+ico("chart")+'تقريري</button>'+
       '<button type="button" class="small" data-act="dup" data-id="'+b.id+'">'+ico("copy")+'تكرار</button>'+
@@ -452,8 +458,8 @@ function pBooks(){
   }).join("")+'</div>';
   h+='<div class="foot">'+det("add-b",ico("plus")+"كتاب جديد",'<form id="add-book"><div class="bar">'+
     '<div><label for="ab-title">العنوان</label><input id="ab-title" required></div>'+
-    '<div><label for="ab-author">الكاتب</label><select id="ab-author"><option value="">كاتب جديد</option>'+S.authors.map(function(a){return '<option value="'+a.id+'">'+esc(a.name)+'</option>'}).join("")+'</select></div>'+
-    '<div><label for="ab-new">اسم الكاتب الجديد</label><input id="ab-new"></div>'+
+    '<div><label for="ab-author">المؤلف</label><select id="ab-author"><option value="">مؤلف جديد</option>'+S.authors.map(function(a){return '<option value="'+a.id+'">'+esc(a.name)+'</option>'}).join("")+'</select></div>'+
+    '<div><label for="ab-new">اسم المؤلف الجديد</label><input id="ab-new"></div>'+
     '<div><button type="submit" class="small primary" id="ab-save">إضافة</button></div></div></form>',"sub tool")+
     (arch?'<button type="button" class="small" data-act="show-arch">'+ico("box")+(UI.showArch?"إخفاء الأرشيف":"الأرشيف "+arch)+'</button>':'')+'</div>';
   return h;
@@ -507,7 +513,7 @@ function pAuthors(){
         :'<div class="acts end"><button type="button" class="small danger" data-act="a-del" data-id="'+a.id+'">'+ico("trash")+'حذف</button></div>');
     return det(a.id,sum,body);
   }).join("")+'</div>';
-  h+='<div class="foot">'+det("add-a",ico("plus")+"كاتب جديد",'<form id="add-author"><div class="bar">'+
+  h+='<div class="foot">'+det("add-a",ico("plus")+"مؤلف جديد",'<form id="add-author"><div class="bar">'+
     '<div><label for="aa-name">الاسم</label><input id="aa-name" required></div>'+
     '<div><label for="aa-phone">الجوال</label><input id="aa-phone" class="ltr" inputmode="tel"></div>'+
     '<div><button type="submit" class="small primary" id="aa-save">إضافة</button></div></div></form>',"sub tool")+'</div>';
@@ -541,7 +547,7 @@ function report(b){
   var ls=S.links.filter(function(l){return l.b===b.id}), byP={}, pOrder=[], tg=b.target||1, tot=0, pd=0;
   ls.forEach(function(l){var p=plat(l.url)||"أخرى";if(!byP[p]){byP[p]=0;pOrder.push(p)}byP[p]++});
   b.mk.forEach(function(i){var p=pay(b,i);tot+=p.amount;if(p.paid)pd+=p.amount});
-  return "تقرير حملة «"+b.title+"»\nالكاتب: "+(A(b).name||"غير محدد")+"\nالفترة: "+day(b.start)+" إلى "+day(b.end)+"\nالمرحلة: "+STAGES[stage(b)]+
+  return "تقرير حملة «"+b.title+"»\nالمؤلف: "+(A(b).name||"غير محدد")+"\nالفترة: "+day(b.start)+" إلى "+day(b.end)+"\nالمرحلة: "+STAGES[stage(b)]+
     "\n\nإجمالي المنشورات: "+ls.length+"\nالمستحقات: "+money(tot)+" (حُوّل "+money(pd)+")"+
     "\n\nحسب المنصة:\n"+(pOrder.length?pOrder.map(function(p){return "- "+p+": "+byP[p]}).join("\n"):"- لا يوجد")+
     "\n\nحسب المسوق:\n"+(b.mk.length?b.mk.map(function(i){var p=pay(b,i);return "- "+M(i).name+": "+count(b.id,i,"")+" من "+tg+"، "+money(p.amount)+(p.paid?" (حُوّل)":"")}).join("\n"):"- لا يوجد")+
@@ -565,21 +571,16 @@ function pReports(){
   return h;
 }
 function pSettings(){
-  return '<section class="sec"><h2>رابط صفحة المسوقين</h2><div class="inline" style="margin:0"><input id="entry-url" class="ltr" readonly value="'+esc(ENTRY_URL)+'" aria-label="رابط صفحة المسوقين">'+ibtn("copy","نسخ الرابط","copy-entry")+'</div></section>'+
-  '<section class="sec"><h2>المظهر</h2><div class="acts" style="align-items:center">'+
-    '<div class="swatches" id="swatches" role="group" aria-label="لون الواجهة">'+
-    [["teal","#0f6b63","زمردي"],["navy","#2a4f92","كحلي"],["maroon","#8c2f45","عنّابي"],["plum","#6a3f8a","بنفسجي"]].map(function(c){
-      return '<button type="button" class="sw" data-act="color" data-color="'+c[0]+'" style="background:'+c[1]+'" title="'+c[2]+'" aria-label="'+c[2]+'"></button>';
-    }).join("")+'</div><button type="button" class="small" data-act="mode" id="mode-btn">الوضع الداكن</button></div></section>'+
-  '<section class="sec"><h2>رسالة الكاتب</h2><textarea id="tpl" style="min-height:150px" aria-label="قالب رسالة الكاتب">'+esc(S.template)+'</textarea></section>'+
-  '<section class="sec"><h2>نسخة احتياطية</h2><div class="acts"><button type="button" class="small primary" data-act="backup" id="bk-btn">تنزيل</button>'+
+  return '<section class="sec box"><h2>رابط صفحة المسوقين</h2><div class="inline" style="margin:0"><input id="entry-url" class="ltr" readonly value="'+esc(ENTRY_URL)+'" aria-label="رابط صفحة المسوقين">'+ibtn("copy","نسخ الرابط","copy-entry")+'</div></section>'+
+  '<section class="sec box"><h2>رسالة المؤلف</h2><textarea id="tpl" style="min-height:150px" aria-label="قالب رسالة المؤلف">'+esc(S.template)+'</textarea></section>'+
+  '<section class="sec box"><h2>نسخة احتياطية</h2><div class="acts"><button type="button" class="small primary" data-act="backup" id="bk-btn">تنزيل</button>'+
     '<button type="button" class="small" data-act="restore-pick">استرجاع من ملف</button><input type="file" id="restore-file" accept=".json,application/json" hidden></div>'+
     (UI.restore?'<div class="msg err" style="margin-top:10px">سيُستبدل كل ما في اللوحة بنسخة '+esc(UI.restore.when)+': '+
-      UI.restore.d.marketers.length+' مسوق، '+UI.restore.d.authors.length+' كاتب، '+UI.restore.d.books.length+' كتاب، '+nLinks(UI.restore.d.links.length)+'. '+
+      UI.restore.d.marketers.length+' مسوق، '+UI.restore.d.authors.length+' مؤلف، '+UI.restore.d.books.length+' كتاب، '+nLinks(UI.restore.d.links.length)+'. '+
       'أي شيء أُضيف بعد تاريخ النسخة سيُحذف. قبل الاستبدال تنزل نسخة من بياناتك الحالية تلقائيًا.'+
       '<div class="acts" style="margin-top:8px"><button type="button" class="small danger" data-act="restore-go">استبدال البيانات</button><button type="button" class="small" data-act="restore-cancel">إلغاء</button></div></div>':'')+
   '</section>'+
-  '<section class="sec"><h2>الحساب</h2><div class="acts"><button type="button" class="small" data-act="signout">تسجيل الخروج</button></div></section>';
+  '<section class="sec box"><h2>الحساب</h2><div class="acts"><button type="button" class="small" data-act="signout">تسجيل الخروج</button></div></section>';
 }
 
 /* ---------- manager events ---------- */
@@ -656,11 +657,11 @@ $("panel").addEventListener("click",function(e){
     var ab={id:id(),title:bt,authorId:i,start:iso(0),end:iso(30),target:1,mk:[],archived:false,reportSent:false,pay:{}};
     S.books.unshift(ab);UI.tab="books";UI.open[ab.id]=true;toast("أُضيف الكتاب. كلّفي المسوقين.");render();
   }
-  else if(a==="a-del"){if(!arm(t,"اضغطي «تأكيد الحذف» لحذف الكاتب."))return;S.authors=S.authors.filter(function(x){return x.id!==i});render()}
+  else if(a==="a-del"){if(!arm(t,"اضغطي «تأكيد الحذف» لحذف المؤلف."))return;S.authors=S.authors.filter(function(x){return x.id!==i});render()}
   else if(a==="dup"){
     var o=B(i), len=o.start&&o.end?Math.round((new Date(o.end)-new Date(o.start))/D):30, nb={id:id(),title:"حملة جديدة",authorId:"",start:iso(0),end:iso(len),target:o.target||1,mk:o.mk.filter(function(x){return M(x).active}),archived:false,reportSent:false,pay:{}};
     nb.mk.forEach(function(x){nb.pay[x]={amount:pay(o,x).amount,paid:false,paidAt:""}});
-    S.books.unshift(nb);UI.tab="books";UI.open[nb.id]=true;toast("أُنشئت حملة جديدة. عدّلي العنوان والكاتب.");render();
+    S.books.unshift(nb);UI.tab="books";UI.open[nb.id]=true;toast("أُنشئت حملة جديدة. عدّلي العنوان والمؤلف.");render();
   }
   else if(a==="mark"){
     var n=0;S.links.forEach(function(l){if(l.b===i&&l.status==="pending"){l.status="sent";n++}});
@@ -671,17 +672,15 @@ $("panel").addEventListener("click",function(e){
   else if(a==="copy-entry"){copy(ENTRY_URL,"تم نسخ الرابط.",$("entry-url"))}
   else if(a==="signout"){FB.signOut()}
   else if(a==="goto"){UI.tab=t.dataset.tab;render()}
-  else if(a==="rq-ok"){var rq=RS(i);if(rq&&rq.state==="new")approveSvc(rq)}
+  else if(a==="rq-ok"){var rq=RS(i);if(rq&&readyReq(rq))approveSvc(rq)}
   else if(a==="jq-ok"){var jq=RJ(i);if(jq&&jq.state==="new")approveJoin(jq)}
-  else if(a==="rq-no"||a==="jq-no"){
+  else if(a==="jq-no"){
     if(!arm(t,"اضغطي «رفض» مرة ثانية للتأكيد."))return;
-    var col=a==="rq-no"?"requests":"joinRequests", rr=a==="rq-no"?RS(i):RJ(i); rr.state="rejected";
+    var col="joinRequests", rr=RJ(i); rr.state="rejected";
     reqDone(FB.setReq(col,i,{state:"rejected"}),"رُفض الطلب. تقدرين تراسلين صاحبه بالواتساب من الطلبات السابقة.");render()}
   else if(a==="rq-del"||a==="jq-del"){
     if(!arm(t,"اضغطي «تأكيد الحذف» لحذف الطلب نهائيًا."))return;
     reqDone(FB.delReq(a==="rq-del"?"requests":"joinRequests",i),"حُذف الطلب.")}
-  else if(a==="color"){T.color=t.dataset.color;applyTheme();saveTheme()}
-  else if(a==="mode"){T.mode=root.getAttribute("data-mode")==="dark"?"light":"dark";applyTheme();saveTheme()}
   else if(a==="backup"){backup()}
   else if(a==="restore-pick"){$("restore-file").value="";$("restore-file").click()}
   else if(a==="restore-cancel"){UI.restore=null;render()}
@@ -720,25 +719,15 @@ function backup(){
 }
 
 /* ---------- theme ---------- */
-var root=document.documentElement, T={mode:"",color:"teal"};
-try{var sv=JSON.parse(localStorage.getItem("mk-theme")||"null");if(sv){T.mode=sv.mode||"";T.color=sv.color||"teal"}}catch(e){}
-function sysDark(){var h=root.getAttribute("data-theme");if(h)return h==="dark";return !!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)}
-function applyTheme(){
-  var dark=T.mode?T.mode==="dark":sysDark();
-  root.setAttribute("data-mode",dark?"dark":"light");
-  root.setAttribute("data-color",T.color);
-  var mb=$("mode-btn"), sw=$("swatches");
-  if(mb)mb.textContent=dark?"الوضع الفاتح":"الوضع الداكن";
-  if(sw)Array.prototype.forEach.call(sw.children,function(b){b.classList.toggle("on",b.dataset.color===T.color)});
-}
-function saveTheme(){try{localStorage.setItem("mk-theme",JSON.stringify(T))}catch(e){}}
-try{new MutationObserver(function(){if(!T.mode)applyTheme()}).observe(root,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}
-applyTheme();
+// فاتح دائمًا مثل موقع الوكالة (ما فيه وضع داكن ولا ألوان)
+var root=document.documentElement;
+root.setAttribute("data-mode","light");root.removeAttribute("data-color");
+try{localStorage.removeItem("mk-theme")}catch(e){}
 
 /* ---------- sign-in and loading ---------- */
 function gate(html){$("gate").innerHTML=html;$("gate").hidden=false;$("view-manager").hidden=true;$("calc-link").hidden=true}
 function loginForm(msg,ok,email){
-  gate('<form class="card" id="login" novalidate><h2>دخول المديرة</h2>'+
+  gate('<form class="card" id="login" novalidate><h2><span class="hlx">تسجيل الدخول</span></h2><p class="hint" style="margin-bottom:16px">لوحة المسوقين وحاسبة الحملات.</p>'+
     '<label for="lg-email">البريد</label><input id="lg-email" class="ltr" type="email" autocomplete="username" value="'+esc(email||"")+'">'+
     '<label for="lg-pass" style="margin-top:8px">كلمة المرور</label><input id="lg-pass" class="ltr" type="password" autocomplete="current-password">'+
     '<button type="submit" class="primary" id="lg-go">دخول</button>'+
@@ -796,7 +785,7 @@ function start(user){
         function(){got[x[1]]=1;RQ_LOADED=!!(got.svc&&got.join);toast("تعذّر تحميل طلبات الموقع.")}));
     });
   }).catch(function(){
-    gate('<div class="card"><h2>هذا الحساب ليس حساب المديرة</h2><p class="hint">تأكدي أن رقم UID في قواعد Firestore هو رقم حسابك.</p><button type="button" class="small" data-act="signout">تسجيل الخروج</button></div>');
+    gate('<div class="card"><h2>هذا الحساب ليس حساب المديرة</h2><p class="hint">هذا الحساب ما عنده صلاحية على اللوحة. سجّلي خروج وادخلي بحساب الوكالة.</p><button type="button" class="small" data-act="signout">تسجيل الخروج</button></div>');
   });
 }
 function boot(){

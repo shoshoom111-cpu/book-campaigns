@@ -1,5 +1,7 @@
 // بيانات مشروع Firebase (book-campaigns)
 // هذه القيم ليست سرية. الحماية تأتي من قواعد Firestore وليس من إخفائها.
+// مفتاح reCAPTCHA العام لحماية App Check (مو سري)
+window.APPCHECK_KEY = "6LfeGTUuAAAAAFBtOssabYYkJ7vN1V12Od1dw-ur";
 window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyBp3h0ovlP8jUXPFwHKujeZ0g1vBBkdIVw",
   authDomain: "book-campaigns.firebaseapp.com",

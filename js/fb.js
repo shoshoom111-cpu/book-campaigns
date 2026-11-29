@@ -1,5 +1,6 @@
 // الوسيط بين الصفحات و Firebase. الصفحتان تستخدمان window.FB فقط.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app-check.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, getDocs, addDoc, onSnapshot, writeBatch, serverTimestamp, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
 
@@ -8,6 +9,8 @@ const ok = !!cfg.projectId && !/ضعي/.test(cfg.projectId + cfg.apiKey);
 let auth = null, db = null;
 if (ok) {
   const app = initializeApp(cfg);
+  // حماية App Check: طلبات قاعدة البيانات تحمل إثبات إنها من الموقع الحقيقي
+  if (window.APPCHECK_KEY) { try { initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(window.APPCHECK_KEY), isTokenAutoRefreshEnabled: true }); } catch (e) { } }
   auth = getAuth(app);
   db = getFirestore(app);
 }
@@ -68,7 +71,7 @@ window.FB = {
     }, onError);
   },
   setReq: (name, id, data) => updateDoc(doc(db, name, id), Object.assign({}, data, { handledAt: serverTimestamp() })),
-  delReq: (name, id) => deleteDoc(doc(db, name, id)),
+  delReq: (name, id) => deleteDoc(doc(db, name, id)).then(() => { if (name === "requests") return deleteDoc(doc(db, "track", String(id).slice(0, 6).toUpperCase())).catch(() => {}); }),
 
   // ----- المسوق (بدون حساب) -----
   async getCode(code) {

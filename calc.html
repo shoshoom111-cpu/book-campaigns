@@ -6,22 +6,33 @@
 <meta name="robots" content="noindex">
 <title>حاسبة حملات الكتب</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
-<style>[hidden]{display:none!important}img{max-width:100%}body{margin:0}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Naskh+Arabic:wght@400;500;700&display=swap">
+<style>[hidden]{display:none!important}img{max-width:100%}body{margin:0}
+/* طلبات الخدمة */
+.rq-n{display:inline-block;min-width:18px;padding:0 6px;margin-inline-start:4px;background:var(--mark);color:#16223a;border-radius:99px;font-size:12px}
+.rq-hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.rq-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:grid;gap:6px}
+.rq-card h4{margin:0;font-size:16px}
+.rref{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-inline-end:6px;direction:ltr;vertical-align:middle}.rq-card .m{color:var(--muted);font-size:14px}
+.rq-card .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rq-tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:#dfe6fb;color:#0B248A}
+.rq-tag.w{background:#fff1c2;color:#7a5a00}
+.rq-bar{background:#eef2ff;border:1.5px solid #0F30B3;border-radius:12px;padding:12px 14px;margin-bottom:14px;display:grid;gap:8px}
+.rq-bar h4{margin:0;font-size:15px}.rq-bar .m{font-size:14px;color:var(--ink)}
+.rq-bar .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rq-bar textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font:inherit}
+.rq-ok{color:#2f7d4f;font-weight:700;font-size:14px}
+</style>
 <style>
 /* Layout: tabbed work area (campaign, marketers, agreements, settings) beside a sticky quote slip; stacks on phones with a fixed total bar */
 :root{
-  --bg:#F3F5F7; --surface:#FFFFFF; --ink:#16233A; --muted:#5B677A; --line:#DCE2EA;
-  --accent:#0F7B6C; --accent-soft:#E2F2EF; --gold:#B7791F; --danger:#B42318;
-  --display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
-  --body:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --bg:#f3f5f1; --surface:#ffffff; --ink:#16223a; --muted:#56637a; --line:#cfd6dc; --mark:#ffd84a;
+  --accent:#16223a; --accent-2:#0d1628; --accent-soft:#fff6c9; --gold:#8a6200; --danger:#a3392b; --good:#2f7d4f; --navy:#16223a;
+  --lift:0 1px 0 var(--line),0 18px 30px -22px rgba(22,34,58,.35);
+  --display:"Noto Kufi Arabic","Geeza Pro",Tahoma,sans-serif; --num:"Noto Kufi Arabic",Tahoma,sans-serif;
+  --body:"Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;
+  color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0E141D; --surface:#17202D; --ink:#E8EDF3; --muted:#9AA6B6; --line:#2A3544;
-  --accent:#3CC4AE; --accent-soft:#16332F; --gold:#E0A84A; --danger:#F97066; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0E141D; --surface:#17202D; --ink:#E8EDF3; --muted:#9AA6B6; --line:#2A3544;
-  --accent:#3CC4AE; --accent-soft:#16332F; --gold:#E0A84A; --danger:#F97066; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6}
 .wrap{max-width:1180px;margin:0 auto;padding-block:28px 120px;
@@ -65,6 +76,21 @@ section,.panel{min-width:0}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}
 .item:first-child{border-top:0}
 .item.off .nm{color:var(--muted)}
+/* الخدمات المختارة فوق، وخط يفصلها عن الباقي */
+.isep{display:flex;align-items:center;gap:10px;padding:10px 14px 4px;border-top:2px solid var(--ink,#16223a);color:var(--muted);font-size:13px;font-weight:700}
+.isep+.item{border-top:0}
+/* أزرار إظهار وإخفاء الحملات والمسوّقين */
+.ptog{align-self:center}
+.mktog{padding:8px 14px;border-top:1px solid var(--line)}
+/* الاتفاقيات المحفوظة */
+.agrf{margin:6px 0 10px}
+.agr-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.agr-row:first-child{border-top:0}
+.agr-t b{display:block}.agr-t small{color:var(--muted);font-size:13px}
+.agr-st{font-size:13px;color:var(--muted);white-space:nowrap}
+.agr-row.ok .agr-st{color:#2f7d4f;font-weight:700}
+.agr-b{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:620px){.agr-row{grid-template-columns:1fr}}
 .nm{font-weight:600;min-width:0;overflow-wrap:anywhere}
 .nm small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
 .unit{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -135,16 +161,87 @@ a.btn{text-decoration:none;display:inline-block}
 .kpi.good b{color:var(--accent)}.kpi.bad b{color:var(--danger)}.kpi.warnk b{color:var(--gold)}
 .gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:16px}
 .gate .card{max-width:380px;text-align:center;align-items:center}
+.ptools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pedit{margin-top:12px;border-color:var(--gold)}
+.pedit .form{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.pedit .field input,.pedit .field select,.pedit .field textarea{width:100%}
+.pedit textarea{min-height:70px;resize:vertical}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);cursor:pointer}
+.chk input{width:auto;margin:0}
+.webbox{border:1px dashed var(--gold);border-radius:3px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.webbox[aria-disabled="true"] .webin{opacity:.45;pointer-events:none}
+.pmsg{font-size:13.5px;border-radius:3px;padding:8px 10px;background:var(--accent-soft)}
+.pmsg.err{background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--danger)}
+.btn.danger{background:none;color:var(--danger);border:1px solid color-mix(in srgb,var(--danger) 45%,transparent)}
+.btn:disabled{opacity:.55;cursor:default}
+
+/* ═══ agency skin: same look as the agency dashboard ═══ */
+body{font-size:16px;line-height:1.7}
+::selection{background:var(--mark);color:#16223a}
+h1,h2,h3{font-weight:700}
+.hlx{background:linear-gradient(var(--mark),var(--mark)) no-repeat right bottom .1em/100% .42em}
+.wrap{padding-block:0 120px}
+.wrap>header{padding:16px 0 12px;border-bottom:2px solid var(--ink)}
+.wrap>header h1{font-size:1.5rem;font-weight:800}
+.wrap>header .lede{font-size:.92rem;margin-top:4px}
+.maintabs{gap:4px;margin-top:0;padding:10px 0;border-bottom:1px solid var(--line)}
+.maintabs button{font-family:var(--display);font-weight:700;font-size:.86rem;padding:7px 14px;border:1.5px solid transparent;color:var(--ink)}
+.maintabs button:hover{border-color:var(--line);background:var(--surface)}
+.maintabs button[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.grid{margin-top:22px}
+.label{font-family:var(--display);color:var(--ink);font-size:.85rem;letter-spacing:0;font-weight:700;display:flex;align-items:center;gap:8px;margin:26px 0 10px}
+.label::before{content:"";width:10px;height:10px;background:var(--mark);border:1.5px solid var(--ink);flex:none}
+.btn{font-family:var(--display);font-weight:700;font-size:.88rem;border:2px solid var(--ink);background:var(--ink);color:var(--surface);border-radius:0;padding:7px 16px}
+.btn:hover{background:var(--mark);color:#16223a}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink);background:var(--surface)}
+.btn.small{padding:3px 11px;font-size:.78rem}
+.seg,.preset,.items,.card,.slip,.kpi,.split,.mine,textarea.out,.step,.field input,.field select,.field textarea,.tbl input,.pin,.warn,.pmsg{border-radius:0}
+.seg{border:1.5px solid var(--line);padding:3px}
+.seg button{border-radius:0;font-family:var(--display);font-weight:700;font-size:.85rem}
+.seg button[aria-selected="true"]{background:var(--ink);color:var(--surface)}
+.preset{border:0;box-shadow:var(--lift);padding:14px 16px}
+.preset b{font-family:var(--display);font-size:.98rem}
+.preset[aria-pressed="true"]{background:var(--surface);box-shadow:0 0 0 2px var(--ink),var(--lift)}
+.preset[aria-pressed="true"] b{background:linear-gradient(var(--mark),var(--mark)) no-repeat right bottom .1em/100% .42em}
+.preset .from{color:var(--ink);font-family:var(--display);font-weight:700}
+.star{color:#16223a;background:var(--mark);font-family:var(--display);font-size:.7rem;padding:0 7px;width:fit-content}
+.items,.card{border:0;box-shadow:var(--lift)}
+.card h3{font-family:var(--display);font-size:.98rem}
+.slip{border:0;box-shadow:0 0 0 2px var(--ink),var(--lift);padding:22px}
+.slip h2{font-family:var(--display);font-size:1.15rem;font-weight:800}
+.total{border-top:2px solid var(--ink)}
+.total .big{color:var(--ink);font-family:var(--display);font-weight:800}
+.mine{background:var(--accent-soft);border-inline-start:4px solid var(--mark)}
+.mine .amt{color:var(--ink);font-family:var(--display)}
+.kpi b,.bar b{font-family:var(--display)}
+.kpi.good b{color:var(--good)}
+.field{font-family:var(--display);font-size:.78rem;color:var(--ink)}
+.field input,.field select,.field textarea,.tbl input,.pin{border:1.5px solid var(--line);background:var(--bg);font-family:var(--body)}
+.field input:focus,.field select:focus,.field textarea:focus,.tbl input:focus,.pin:focus{outline:0;border-color:var(--ink);background:var(--surface)}
+.step{border:1.5px solid var(--line)}
+.tbl th{font-family:var(--display);color:var(--ink)}
+.k-me{background:var(--ink)}.k-ds{background:var(--mark)}
+.bar{background:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.gate .card{box-shadow:var(--lift);padding:30px 26px}
+.gate .card h3,.gate h3{font-family:var(--display);font-size:1.3rem;font-weight:800}
+.pedit{box-shadow:0 0 0 2px var(--ink),var(--lift)}
+.webbox{border:1.5px dashed var(--line);border-radius:0}
+.chk{font-family:var(--display);font-size:.85rem}
+.chk input{accent-color:var(--ink)}
+.lines{max-height:300px;scrollbar-width:thin;padding-inline-end:4px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="topbar"><h1>حاسبة حملات الكتب</h1><span class="row" style="align-items:center"><span class="note" id="cloudMsg" role="status"></span><a class="btn ghost small back" href="admin.html">لوحة التحكم</a></span></div>
-    <p class="lede">ابنِ الحملة، واختر المسوّقين بأسعارهم، ثم انسخ العرض والاتفاقيات جاهزة للإرسال.</p>
+    <div class="topbar"><h1><span class="hlx">حاسبة حملات الكتب</span></h1><span class="row" style="align-items:center"><span class="note" id="cloudMsg" role="status"></span><a class="btn ghost small back" href="admin.html">لوحة التحكم</a></span></div>
+    <p class="lede">ابني الحملة، واختاري المسوّقين بأسعارهم، ثم انسخي العرض والاتفاقيات جاهزة للإرسال.</p>
   </header>
 
   <nav class="maintabs" role="tablist">
+    <button role="tab" data-tab="req" aria-selected="false">الطلبات <b id="reqCount" class="rq-n" hidden></b></button>
     <button role="tab" data-tab="camp" aria-selected="true">الحملة</button>
     <button role="tab" data-tab="mk" aria-selected="false">المسوّقون</button>
     <button role="tab" data-tab="agr" aria-selected="false">الاتفاقيات</button>
@@ -155,17 +252,25 @@ a.btn{text-decoration:none;display:inline-block}
   <div class="grid">
     <section>
       <!-- Campaign -->
+      <div class="panel" id="p-req" hidden>
+        <div class="label">طلبات تنتظر التسعير</div>
+        <p class="rq-hint">الطلبات اللي قبلتيها من لوحة الوكالة. اضغطي «سعّري» يفتح الطلب في تبويب الحملة، تحسبين السعر، وتسجّلين رد العميل.</p>
+        <div id="reqList"></div>
+      </div>
       <div class="panel" id="p-camp">
+        <div id="reqBar"></div>
         <div class="seg" role="tablist">
           <button id="aud-author" aria-selected="true">المؤلفون</button>
           <button id="aud-pub" aria-selected="false">دور النشر</button>
         </div>
-        <div class="label">١. اختر الحملة</div>
+        <div class="label">١. اختاري الحملة</div>
         <div class="presets" id="presets"></div>
+        <div class="ptools" id="ptools"></div>
+        <div id="pedit"></div>
 
         <div class="label">٢. المسوّقون في هذه الحملة</div>
         <div class="items" id="mkItems"></div>
-        <p class="note" style="margin-top:6px">أضف مسوّقين بأسعارهم من تبويب «المسوّقون»، ثم وزّع المقاطع عليهم هنا.</p>
+        <p class="note" style="margin-top:6px">أضيفي مسوّقين بأسعارهم من تبويب «المسوّقون»، ثم وزّعي المقاطع عليهم هنا.</p>
 
         <div class="label">٣. الخدمات</div>
         <div class="row" style="margin-bottom:12px">
@@ -177,11 +282,11 @@ a.btn{text-decoration:none;display:inline-block}
         <div class="card" style="margin-top:14px">
           <h3>إضافة خدمة أخرى</h3>
           <div class="row">
-            <label class="field wide" style="flex:1 1 200px">اسم الخدمة<input id="newSvcName" placeholder="مثال: بودكاست مع الكاتب"></label>
+            <label class="field wide" style="flex:1 1 200px">اسم الخدمة<input id="newSvcName" placeholder="مثال: بودكاست مع المؤلف"></label>
             <label class="field">سعر البيع (ر.س)<input type="number" id="newSvcFee" min="0" value="100"></label>
             <button class="btn" id="addSvc" type="button">إضافة</button>
           </div>
-          <p class="note">تُحفظ الخدمة في قائمتك، وتقدر تحذفها من تبويب «نسبتي والأسعار».</p>
+          <p class="note">تنحفظ الخدمة في قائمتك، وتقدرين تحذفينها من تبويب «نسبتي والأسعار».</p>
         </div>
       </div>
 
@@ -199,7 +304,7 @@ a.btn{text-decoration:none;display:inline-block}
         </div>
         <div class="card">
           <h3>قائمة المسوّقين</h3>
-          <p class="note">«المسوّق العام» يُستخدم في الحملات الجاهزة بالسعر الافتراضي. عدّل أي سعر مباشرة من الجدول.</p>
+          <p class="note">«المسوّق العام» يُستخدم في الحملات الجاهزة بالسعر الافتراضي. عدّلي أي سعر مباشرة من الجدول.</p>
           <div class="scroll"><table class="tbl cards" id="mkTable"></table></div>
         </div>
       </div>
@@ -219,7 +324,7 @@ a.btn{text-decoration:none;display:inline-block}
           <div class="form">
             <label class="field">اسم العميل<input id="a-client" data-a="client"></label>
             <label class="field">اسم الكتاب<input id="a-book" data-a="book"></label>
-            <label class="field">الكاتب<input id="a-author" data-a="author"></label>
+            <label class="field">المؤلف<input id="a-author" data-a="author"></label>
             <label class="field">تاريخ البدء<input type="date" id="a-start" data-a="start"></label>
             <label class="field">مدة الحملة (أسابيع)<input type="number" id="a-weeks" data-a="weeks" min="1"></label>
             <label class="field">الدفعة الأولى %<input type="number" id="a-deposit" data-a="deposit" min="0" max="100"></label>
@@ -250,8 +355,17 @@ a.btn{text-decoration:none;display:inline-block}
         <div class="card">
           <div class="row" style="justify-content:space-between"><h3 id="outTitle">النص الجاهز</h3>
             <button class="btn small" id="copyOut" type="button">نسخ النص</button></div>
-          <textarea class="out" id="out" placeholder="اضغط أحد الأزرار أعلاه ليظهر النص هنا، وتقدر تعدّل عليه قبل النسخ."></textarea>
+          <textarea class="out" id="out" placeholder="اضغطي أحد الأزرار فوق عشان يطلع النص هنا، وتقدرين تعدّلين عليه قبل النسخ."></textarea>
+          <div class="row" style="margin-top:8px"><button class="btn small" id="agrSave" type="button">حفظ هذي الاتفاقية</button><span class="note" id="agrMsg" role="status"></span></div>
           <p class="note">هذه نماذج عمل بسيطة وليست استشارة قانونية. مع المبالغ الكبيرة يُفضّل مراجعة محامٍ.</p>
+          <p class="note">نص اتفاقية العميل تعدّلينه من <a href="https://waraq-agency.com/admin.html#settings" target="_blank" rel="noopener">لوحة تحكم الوكالة ← الإعدادات</a>.</p>
+        </div>
+      <!-- الاتفاقيات المحفوظة -->
+        <div class="card" id="agrSavedCard">
+          <h3>الاتفاقيات المحفوظة</h3>
+          <p class="note">كل اتفاقية تحفظينها تنحفظ هنا بنصها. لما يوافق العميل اضغطي «وافق العميل» عشان تنفصل الموافق عليها عن السابقة.</p>
+          <div class="seg agrf" role="tablist"><button type="button" data-agf="all" aria-selected="true">الكل</button><button type="button" data-agf="yes" aria-selected="false">الموافق عليها</button><button type="button" data-agf="no" aria-selected="false">السابقة (بدون موافقة)</button></div>
+          <div id="agrList"><p class="note">جارٍ التحميل…</p></div>
         </div>
       </div>
 
@@ -279,7 +393,7 @@ a.btn{text-decoration:none;display:inline-block}
         <div class="card">
           <div class="row" style="justify-content:space-between;align-items:center">
             <h3>الحملات المُباعة</h3>
-            <button class="btn" id="addDeal" type="button">حفظ العرض الحالي كحملة مُباعة</button>
+            <button class="btn" id="addDeal" type="button">حفظ كحملة مباعة</button>
           </div>
           <p class="note">يحفظ الحملة الحالية بسعرها وتوزيعها. اسم العميل يُؤخذ من تبويب «الاتفاقيات». سجّلي المبلغ المستلم، وعلّمي إذا دفعتِ للمسوّقين والمصمم أو سحبتِ نصيبك.</p>
           <div class="scroll"><table class="tbl cards" id="dealTable"></table></div>
@@ -332,7 +446,7 @@ a.btn{text-decoration:none;display:inline-block}
         </div>
         <div class="card">
           <h3>نسخة احتياطية</h3>
-          <p class="note">بياناتك محفوظة في هذا المتصفح فقط. انسخي النسخة الاحتياطية واحفظيها في ملاحظاتك، وألصقيها هنا لاسترجاع المسوّقين والأسعار على أي جهاز.</p>
+          <p class="note">بيانات الحاسبة تنحفظ في حسابك تلقائيًا وتطلع لك من أي جهاز تدخلين منه. النسخة الاحتياطية للاحتياط بس: انسخيها واحفظيها في ملاحظاتك، وألصقيها هنا لو احتجتي ترجّعين المسوّقين والأسعار على أي جهاز.</p>
           <textarea class="out" id="backup" style="min-height:110px" dir="ltr" placeholder="ألصقي النسخة الاحتياطية هنا ثم اضغطي «استرجاع»"></textarea>
           <div class="row">
             <button class="btn" id="doBackup" type="button">نسخ النسخة الاحتياطية</button>
@@ -360,6 +474,8 @@ a.btn{text-decoration:none;display:inline-block}
       <div class="mine" id="mine"></div>
       <div class="split" id="split"></div>
       <button class="btn" id="copy" type="button">نسخ العرض لإرساله للعميل</button>
+      <button class="btn ghost" id="soldBtn" type="button" style="margin-top:8px">حفظ كحملة مباعة</button>
+      <p class="note" id="soldMsg" role="status" style="margin-top:6px"></p>
     </aside>
   </div>
 </div>
@@ -377,7 +493,7 @@ const BUILTIN=[
  {id:'ads',name:'إعداد حملة إعلانية ممولة',hint:'الميزانية منفصلة'},
  {id:'tracking',name:'أكواد خصم وروابط تتبع لكل مسوّق',hint:'لقياس المبيعات من كل مقطع'},
  {id:'giveaway',name:'مسابقة أو سحب على نسخ',hint:'الجوائز على العميل'},
- {id:'live',name:'بث مباشر أو لقاء مع الكاتب'},
+ {id:'live',name:'بث مباشر أو لقاء مع المؤلف'},
  {id:'reviews',name:'تنسيق مراجعات على أبجد وGoodreads'},
  {id:'linkpage',name:'صفحة روابط للكتاب'},
  {id:'shipping',name:'تنسيق إرسال نسخ للمسوّقين',hint:'تكلفة الشحن على العميل'},
@@ -385,14 +501,14 @@ const BUILTIN=[
  {id:'event',name:'تغطية معرض أو حفل توقيع'},
  {id:'report',name:'تقرير نتائج'}
 ];
-const PRESETS={
+const DEFAULT_PRESETS={
  author:[
-  {id:'a-start',name:'البداية',desc:'لكاتب يجرّب التسويق لأول مرة',q:{clip:5,design:3,plan:1}},
+  {id:'a-start',name:'البداية',desc:'لمؤلف يجرّب التسويق لأول مرة',q:{clip:5,design:3,plan:1}},
   {id:'a-tease',name:'التشويق',desc:'تريلر ومجسّم الكتاب مع مقاطع تنشره',q:{teaser:1,mockup:1,design:3,clip:5}},
   {id:'a-pre',name:'العدّ التنازلي',desc:'قبل صدور الكتاب: تشويق ومسابقة',q:{teaser:1,mockup:1,design:6,clip:8,giveaway:1}},
   {id:'a-quotes',name:'الاقتباسات',desc:'لكتاب صدر سابقاً ويحتاج دفعة',q:{quote:10,design:2,clip:6}},
   {id:'a-launch',name:'الإطلاق',star:true,desc:'حملة إطلاق متكاملة مع إعلان ممول وتتبع',q:{clip:15,design:6,mockup:1,teaser:1,plan:1,ads:1,tracking:1,report:1}},
-  {id:'a-live',name:'لقاء القرّاء',desc:'بث مباشر مع الكاتب ومقاطع تدعو له',q:{live:1,design:3,clip:8,teaser:1,report:1}},
+  {id:'a-live',name:'لقاء القرّاء',desc:'بث مباشر مع المؤلف ومقاطع تدعو له',q:{live:1,design:3,clip:8,teaser:1,report:1}},
   {id:'a-spread',name:'الانتشار',desc:'أكبر عدد من المقاطع والمحتوى',q:{clip:30,design:10,quote:5,mockup:1,teaser:1,plan:1,ads:1,giveaway:1,tracking:1,reviews:1,report:1}}
  ],
  pub:[
@@ -403,21 +519,27 @@ const PRESETS={
   {id:'p-month',name:'الاشتراك الشهري',desc:'حضور ثابت للدار كل شهر',q:{clip:40,design:16,quote:8,teaser:2,ads:1,report:1}}
  ]
 };
+/* الحملات الجاهزة صارت قابلة للتعديل وتنحفظ مع بيانات الحاسبة (S.presets). web = تظهر في موقع الوكالة */
+['a-start','a-pre','a-quotes','a-launch','p-single','p-season','p-revive','p-month'].forEach(id=>{const p=[...DEFAULT_PRESETS.author,...DEFAULT_PRESETS.pub].find(x=>x.id===id);if(p)p.web=true});
+const clone=o=>JSON.parse(JSON.stringify(o));
+function fixPresets(){const p=S.presets;if(!p||!Array.isArray(p.author)||!Array.isArray(p.pub))S.presets=clone(DEFAULT_PRESETS);}
+let PE=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>Math.max(0,Number(v)||0);
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const today=()=>{const d=new Date();return `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`};
-function fresh(){const p=PRESETS.author.find(x=>x.star);const {clip,...q}=p.q;return{
+function fresh(){const p=DEFAULT_PRESETS.author.find(x=>x.star);const {clip,...q}=p.q;return{
   fees:{...DEFAULT_FEES},custom:[],marketers:[],general:25,myPct:20,mkUp:20,dsPct:10,round:false,dsMode:'pct',dcost:{...DEFAULT_DCOST},
-  audience:'author',preset:p.id,qty:q,mq:{general:clip},books:1,ad:0,
+  presets:clone(DEFAULT_PRESETS),audience:'author',preset:p.id,qty:q,mq:{general:clip},books:1,ad:0,
   agr:{weeks:4,deposit:50,revs:2,keep:30},
   capital:0,goal:0,deals:[],expenses:[],waste:[]}}
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem('bookcalc-v3'));
   if(s)S={...S,...s,fees:{...DEFAULT_FEES,...(s.fees||{})},dcost:{...DEFAULT_DCOST,...(s.dcost||{})},agr:{...S.agr,...(s.agr||{})}};
   else{const o=JSON.parse(localStorage.getItem('bookcalc-v2'));if(o){S.marketers=o.marketers||[];S.custom=o.custom||[];S.general=o.general??25;S.agr={...S.agr,...(o.agr||{})};}}}catch(e){}
-const save=()=>{try{localStorage.setItem('bookcalc-v3',JSON.stringify(S))}catch(e){};if(window.calcCloud)window.calcCloud(S)};
+fixPresets();
+const save=()=>{try{localStorage.setItem('bookcalc-v3',JSON.stringify(S))}catch(e){};if(window.calcCloud)window.calcCloud(S);if(window.calcSyncQuotes)window.calcSyncQuotes()};
 
 const allItems=()=>BUILTIN.map(i=>({...i,fee:num(S.fees[i.id])})).concat(S.custom.map(c=>({...c,hint:'خدمة أضفتها'})));
 const dc=id=>num((S.dcost||{})[id]);
@@ -444,22 +566,34 @@ function stepper(kind,id,n,label){return `<div class="step">
   <button type="button" data-k="${kind}" data-id="${id}" data-d="1" aria-label="زيادة ${esc(label)}">+</button>
   <input type="number" min="0" value="${n}" data-k="${kind}" data-id="${id}" aria-label="كمية ${esc(label)}">
   <button type="button" data-k="${kind}" data-id="${id}" data-d="-1" aria-label="إنقاص ${esc(label)}">−</button></div>`}
+/* اختيار الحملة: تطلع الحملة المختارة و«حملة مخصّصة» بس، وباقي الحملات ورا زر «إظهار بقية الحملات» */
+let PRESET_OPEN=false;
 function renderPresets(){
-  $('presets').innerHTML=PRESETS[S.audience].map(p=>`
+  const all=S.presets[S.audience], chosen=all.find(p=>p.id===S.preset), shown=PRESET_OPEN||!chosen?all:[chosen], hid=all.length-shown.length;
+  $('presets').innerHTML=shown.map(p=>`
    <button class="preset" type="button" data-p="${p.id}" aria-pressed="${S.preset===p.id}">
-     ${p.star?'<span class="star">الأكثر طلباً</span>':''}<b>${p.name}</b><small>${p.desc}</small>
-     <span class="from">${fmt(presetCalc(p).price)} ر.س</span></button>`).join('')+`
+     ${p.star?'<span class="star">الأكثر طلباً</span>':''}<b>${esc(p.name)}</b><small>${esc(p.desc)}</small>
+     <span class="from">${Object.keys(p.q||{}).length?fmt(presetCalc(p).price)+' ر.س':'اختاري خدماتها من «تعديل»'}</span></button>`).join('')+`
    <button class="preset" type="button" data-p="custom" aria-pressed="${S.preset==='custom'}">
-     <b>حملة مخصّصة</b><small>ابدأ من الصفر واختر ما تريد</small><span class="from">حسب الطلب</span></button>`;
+     <b>حملة مخصّصة</b><small>ابدئي من الصفر واختاري اللي تبينه</small><span class="from">حسب الطلب</span></button>`+
+   (chosen&&all.length>1?`<button class="ghost small ptog" type="button" data-ptog="1" aria-expanded="${PRESET_OPEN}">${PRESET_OPEN?'إخفاء بقية الحملات':'إظهار بقية الحملات ('+hid+')'}</button>`:'');
+  renderPTools();
   $('aud-author').setAttribute('aria-selected',S.audience==='author');$('aud-pub').setAttribute('aria-selected',S.audience==='pub');
 }
+/* المسوّقون: زر يخفي اللي مو في الحملة (ينحفظ في هذا الجهاز) */
+let MK_HIDE=(()=>{try{return localStorage.getItem('calc-mk-hide')==='1'}catch(e){return false}})();
 function renderMkItems(){
-  $('mkItems').innerHTML=allMk().map(m=>{const n=S.mq[m.id]||0;return `
+  const list=allMk(), on=list.filter(m=>(S.mq[m.id]||0)>0), shown=MK_HIDE?on:list;
+  $('mkItems').innerHTML=(MK_HIDE&&!on.length?'<p class="note" style="padding:10px 14px;margin:0">ما فيه مسوّقين في هذه الحملة.</p>':'')+shown.map(m=>{const n=S.mq[m.id]||0;return `
    <div class="item ${n?'':'off'}"><div class="nm">${esc(m.name)}${m.handle?` <small dir="ltr" style="display:inline">${esc(m.handle)}</small>`:''}<small>${esc(m.note||'')}</small></div>
-   <label class="unit">تكلفة المقطع<input class="pin" type="number" min="0" value="${m.price}" data-pm="${m.id}" aria-label="سعر مقطع ${esc(m.name)}"></label>${stepper('m',m.id,n,m.name)}</div>`}).join('');
+   <label class="unit">تكلفة المقطع<input class="pin" type="number" min="0" value="${m.price}" data-pm="${m.id}" aria-label="سعر مقطع ${esc(m.name)}"></label>${stepper('m',m.id,n,m.name)}</div>`}).join('')+
+   (list.length>1?`<div class="mktog"><button class="ghost small" type="button" data-mktog="1" aria-expanded="${!MK_HIDE}">${MK_HIDE?'إظهار كل المسوّقين ('+list.length+')':'إخفاء المسوّقين اللي مو في الحملة'}</button></div>`:'');
 }
+$('mkItems').addEventListener('click',e=>{if(!e.target.closest('[data-mktog]'))return;MK_HIDE=!MK_HIDE;try{localStorage.setItem('calc-mk-hide',MK_HIDE?'1':'0')}catch(x){}renderMkItems();});
+/* الخدمات: المختارة (من الحملة أو يدويًا) فوق، وتحتها خط، وبعده باقي الخدمات */
 function renderItems(){
-  $('items').innerHTML=allItems().map(i=>{const n=S.qty[i.id]||0;return `
+  const L=allItems(), on=L.filter(i=>(S.qty[i.id]||0)>0), off=L.filter(i=>!((S.qty[i.id]||0)>0));
+  $('items').innerHTML=on.concat(off).map((i,k)=>{const n=S.qty[i.id]||0;return (on.length&&off.length&&k===on.length?'<div class="isep"><span>باقي الخدمات</span></div>':'')+`
    <div class="item ${n?'':'off'}"><div class="nm">${esc(i.name)}${i.hint?`<small>${esc(i.hint)}</small>`:''}</div>
    <div class="units"><label class="unit">سعر البيع<input class="pin" type="number" min="0" value="${i.fee}" data-pf="${i.id}" aria-label="سعر ${esc(i.name)}"></label>${S.dsMode==='fixed'?`<label class="unit ds">أجر المصمم<input class="pin" type="number" min="0" value="${dc(i.id)}" data-pd="${i.id}" aria-label="أجر المصمم على ${esc(i.name)}"></label>`:''}</div>${stepper('s',i.id,n,i.name)}</div>`}).join('');
 }
@@ -475,7 +609,7 @@ function renderMkTable(){
 function renderFeeTable(){
   const rows=allItems();
   $('feeTable').innerHTML=`<thead><tr><th>الخدمة</th><th>سعر البيع للعميل (ر.س)</th><th>أجر المصمم (ر.س)</th><th></th></tr></thead><tbody>`+
-   rows.map(r=>`<tr><td>${esc(r.name)}</td><td><input type="number" min="0" value="${r.fee}" data-fee="${r.id}" aria-label="سعر ${esc(r.name)}"></td><td><input type="number" min="0" value="${dc(r.id)}" data-dc="${r.id}" aria-label="أجر المصمم على ${esc(r.name)}"></td>
+   rows.map(r=>`<tr${r.nf?' style="background:#fff7d6"':''}><td>${esc(r.name)}${r.nf?' <small class="note">(من موقع الوكالة، بدون سعر)</small>':''}</td><td><input type="number" min="0" value="${r.nf?'':r.fee}"${r.nf?' placeholder="حطي السعر"':''} data-fee="${r.id}" aria-label="سعر ${esc(r.name)}"></td><td><input type="number" min="0" value="${dc(r.id)}" data-dc="${r.id}" aria-label="أجر المصمم على ${esc(r.name)}"></td>
    <td>${r.id.startsWith('c')&&S.custom.some(c=>c.id===r.id)?`<button class="x" type="button" data-delsvc="${r.id}">حذف</button>`:''}</td></tr>`).join('')+'</tbody>';
 }
 function renderSettings(){['myPct','dsPct'].forEach(k=>{$(k).value=S[k];$(k+'Q').value=S[k]});
@@ -484,7 +618,7 @@ function slipRows(r){
   const rows=[];if(r.clips)rows.push(['مقاطع من صنّاع محتوى',r.clips]);
   for(const i of allItems())if(S.qty[i.id])rows.push([i.name,S.qty[i.id]*r.books]);return rows;
 }
-function title(){const p=[...PRESETS.author,...PRESETS.pub].find(x=>x.id===S.preset);return p?`حملة ${p.name}`:'حملة مخصّصة'}
+function title(){const p=[...S.presets.author,...S.presets.pub].find(x=>x.id===S.preset);return p?`حملة ${p.name}`:'حملة مخصّصة'}
 function renderSlip(){
   const r=calc(S.qty,S.mq,S.books);const rows=slipRows(r);
   $('slipTitle').textContent=title();
@@ -531,62 +665,20 @@ function quoteText(){const r=calc(S.qty,S.mq,S.books),dep=Math.min(100,num(S.agr
 function clientAgreement(){
   const a=S.agr,r=calc(S.qty,S.mq,S.books),dep=Math.min(100,num(a.deposit));
   const d1=Math.round(r.price*dep/100);
-  return `اتفاقية حملة تسويقية لكتاب
-
-التاريخ: ${today()}
-
-الطرف الأول (مقدّم الخدمة): ${v(a.myName,'اسمك')} — وثيقة عمل حر رقم: ${v(a.freelance,'الرقم')}
-الطرف الثاني (العميل): ${v(a.client,'اسم العميل')}
-الكتاب: ${v(a.book,'اسم الكتاب')} — للكاتب: ${v(a.author,'اسم الكاتب')}
-
-أولاً: الخدمات
-اسم الحملة: ${title()}${r.books>1?` — لعدد ${r.books} إصدارات`:''}
-${slipRows(r).map(([n,c])=>`• ${n}: ${c}`).join('\n')}
-مدة الحملة: ${v(a.weeks,'عدد')} أسابيع، تبدأ ${a.start?`من ${a.start}`:'من تاريخ استلام المواد في البند الرابع'}.
-
-ثانياً: السعر والدفع
-• قيمة الحملة: ${fmt(r.price)} ريال سعودي.
-• الدفعة الأولى: ${dep}% (${fmt(d1)} ريال) عند الموافقة على الاتفاقية، ولا يبدأ العمل قبلها.${dep<100?`
-• الدفعة الثانية: ${100-dep}% (${fmt(r.price-d1)} ريال) قبل بدء نشر المقاطع.`:''}
-• لا يشمل السعر:
-  - ميزانية الإعلانات الممولة${S.ad?` (المقترحة: ${fmt(S.ad)} ريال)`:''}، ويدفعها العميل للمنصة مباشرة.
-  - جوائز المسابقات، ونسخ الكتاب وشحنها للمسوّقين، وأي طباعة.
-
-ثالثاً: النتائج
-• يلتزم مقدّم الخدمة بتنفيذ كل الخدمات المذكورة في مواعيدها.
-• لا يضمن مقدّم الخدمة عدد مبيعات أو مشاهدات محدداً، لأن ذلك يعتمد على تفاعل الجمهور والمنصات.
-• يُسلَّم للعميل تقرير بروابط كل المقاطع ونتائجها خلال 7 أيام من انتهاء الحملة.
-
-رابعاً: التزامات العميل
-يرسل العميل خلال 3 أيام من الدفع:
-• صورة غلاف الكتاب بجودة عالية، وملخص الكتاب، ونبذة عن الكاتب.
-• من 5 إلى 10 اقتباسات من الكتاب، وروابط الشراء.
-• نسخاً من الكتاب للمسوّقين (ورقية أو PDF).
-أي تأخير في إرسال هذه المواد يؤخّر موعد الحملة بالمدة نفسها.
-
-خامساً: المراجعة والتعديلات
-• تُرسَل التصاميم والمقطع التشويقي للعميل للموافقة قبل النشر.
-• يحق للعميل ${v(a.revs,'عدد')} تعديلات لكل تصميم أو مقطع، وأي تعديل إضافي بتكلفة إضافية.
-• إذا لم يرد العميل خلال 3 أيام، يُعتبر العمل موافقاً عليه.
-• مقاطع صنّاع المحتوى تُكتب بأسلوبهم الشخصي، ويحق للعميل طلب تصحيح الأخطاء في المعلومات فقط.
-
-سادساً: النشر والإفصاح
-• جميع صنّاع المحتوى في الحملة لديهم رخصة موثوق، ويُذكر في كل مقطع مدفوع أنه إعلان، التزاماً بأنظمة الهيئة العامة لتنظيم الإعلام.
-• تبقى المقاطع منشورة ${v(a.keep,'عدد')} يوماً على الأقل.
-• يختار مقدّم الخدمة صنّاع المحتوى المناسبين للكتاب ويتولى التنسيق معهم.
-
-سابعاً: حقوق الاستخدام
-• يحق للعميل إعادة نشر التصاميم والمقطع التشويقي على حساباته دون حدود.
-• يحق للعميل مشاركة مقاطع صنّاع المحتوى مع الإشارة لأصحابها.
-• يحق لمقدّم الخدمة عرض الحملة ونتائجها ضمن أعماله، إلا إذا طلب العميل غير ذلك كتابياً.
-
-ثامناً: الإلغاء
-• قبل بدء العمل: تُسترد الدفعة الأولى كاملة.
-• بعد بدء التخطيط أو التصميم: لا تُسترد الدفعة الأولى.
-• بعد الاتفاق مع صنّاع المحتوى: لا يُسترد ما دُفع لهم.
-
-الموافقة
-الطرف الأول: ____________     الطرف الثاني: ____________`;
+  const val={
+    'التاريخ':today(),'اسمك':v(a.myName,'اسمك'),'رقم الوثيقة':v(a.freelance,'الرقم'),'العميل':v(a.client,'اسم العميل'),
+    'الكتاب':v(a.book,'اسم الكتاب'),'المؤلف':v(a.author,'اسم المؤلف'),'الكاتب':v(a.author,'اسم المؤلف'),
+    'اسم الحملة':title()+(r.books>1?` — لعدد ${r.books} إصدارات`:''),
+    'الخدمات':slipRows(r).map(([n,c])=>`• ${n}: ${c}`).join('\n'),
+    'المدة':v(a.weeks,'عدد'),'البداية':a.start?`من ${a.start}`:'من تاريخ استلام المواد في البند الرابع',
+    'السعر':fmt(r.price),
+    'الدفع':`• الدفعة الأولى: ${dep}% (${fmt(d1)} ريال) عند الموافقة على الاتفاقية، ولا يبدأ العمل قبلها.`+(dep<100?`
+• الدفعة الثانية: ${100-dep}% (${fmt(r.price-d1)} ريال) قبل بدء نشر المقاطع.`:''),
+    'الإعلانات':'ميزانية الإعلانات الممولة'+(S.ad?` (المقترحة: ${fmt(S.ad)} ريال)`:''),
+    'التعديلات':v(a.revs,'عدد'),'بقاء المقاطع':v(a.keep,'عدد')};
+  // النص يتعدّل من لوحة تحكم الوكالة (الإعدادات ← نص الاتفاقية)
+  const tpl=(window.AGR_TPL&&String(window.AGR_TPL).trim())||window.AGR_DEFAULT||'';
+  return tpl.replace(/\{([^{}\n]+)\}/g,(m,k)=>k in val?val[k]:m);
 }
 function briefData(){const m=allMk().find(x=>x.id===$('briefMk').value)||allMk()[0];const r=calc(S.qty,S.mq,S.books);
   return{m,n:(S.mq[m.id]||1)*r.books}}
@@ -594,7 +686,7 @@ function briefFull(){const a=S.agr,{m,n}=briefData();return `ملخص حملة: 
 إلى: ${m.id==='general'?'[اسم المسوّق]':m.name}
 
 عن الكتاب
-• الاسم: ${v(a.book,'اسم الكتاب')} — الكاتب: ${v(a.author,'اسم الكاتب')}
+• الاسم: ${v(a.book,'اسم الكتاب')} — المؤلف: ${v(a.author,'اسم المؤلف')}
 • رابط الشراء: ${v(a.link,'الرابط')}${a.code?`\n• كود الخصم الخاص بك: ${a.code}`:''}
 
 المطلوب منك
@@ -617,7 +709,7 @@ function briefFull(){const a=S.agr,{m,n}=briefData();return `ملخص حملة: 
 الشروط
 • لا يُحذف المقطع قبل ${v(a.keep,'30')} يوماً من نشره.
 • يُسمح بتعديل واحد لتصحيح معلومة خاطئة.
-• يحق للكاتب أو الدار إعادة مشاركة المقطع مع ذكر اسمك.
+• يحق للمؤلف أو الدار إعادة مشاركة المقطع مع ذكر اسمك.
 
 الأجر
 • ${fmt(m.price)} ريال للمقطع — المجموع: ${fmt(m.price*n)} ريال.
@@ -627,7 +719,7 @@ function briefFull(){const a=S.agr,{m,n}=briefData();return `ملخص حملة: 
 للتواصل: ${v(a.phone,'رقمك')}`}
 function briefShort(){const a=S.agr,{m,n}=briefData();return `هلا ${m.id==='general'?'[الاسم]':m.name} 🌿 عندي لك حملة جديدة:
 
-📖 الكتاب: ${v(a.book,'اسم الكتاب')} — ${v(a.author,'الكاتب')}
+📖 الكتاب: ${v(a.book,'اسم الكتاب')} — ${v(a.author,'المؤلف')}
 🎬 المطلوب: ${n} مقطع ريلز/تيك توك (30–60 ثانية) — ${v(a.idea,'الفكرة')}
 🚫 بدون حرق أحداث
 📅 المراجعة قبل ${v(a.review,'التاريخ')} — النشر ${v(a.pub,'التاريخ')}${a.time?` الساعة ${a.time}`:''}
@@ -637,15 +729,203 @@ function briefShort(){const a=S.agr,{m,n}=briefData();return `هلا ${m.id==='g
 
 موافق؟`}
 
+/* ---------- ready campaigns: edit here, show on the agency site ---------- */
+const baseT=s=>String(s||'').replace(/\s*\(.*\)\s*$/,'').trim();
+const AUD_K=a=>a==='author'?'a':'b';
+function campSec(home){return ((home&&home.sections)||[]).find(s=>s.type==='campaigns')}
+function findCard(home,aud,p,oldName){
+  const sec=campSec(home);if(!sec)return null;const list=sec.data[AUD_K(aud)]||[];
+  return list.find(c=>c&&c.cid===p.id)||list.find(c=>c&&!c.cid&&(baseT(c.title)===baseT(p.name)||(oldName&&baseT(c.title)===baseT(oldName))))||null;
+}
+function sitePicks(req){
+  const f=((req&&req.parts)||[]).flatMap(x=>x.fields||[]).find(x=>x.key==='picks');
+  return f&&Array.isArray(f.options)?f.options.filter(o=>o&&o.t&&!o.hidden&&!/^#/.test(o.t)).map(o=>o.t):[];
+}
+function autoPoints(q){
+  const L=[];if(q.clip)L.push(`${q.clip} مقطع من مسوّقين مختارين`);
+  for(const i of allItems()){const n=num(q[i.id]);if(n)L.push(n>1?`${i.name} (${n})`:i.name)}
+  return L.join('\n');
+}
+const curQ=()=>{const q={};for(const [k,v] of Object.entries(S.qty))if(num(v))q[k]=num(v);const clip=Object.values(S.mq).reduce((a,b)=>a+num(b),0);if(clip)q.clip=clip;return q};
+/* changes one campaign card (and its line in the order form) on the agency site. Other cards stay as they are. */
+function applySite(site,aud,p,oldName,del){
+  const sec=campSec(site.home);if(!sec)throw new Error('ما فيه قسم «حملات جاهزة» في صفحة الوكالة');
+  const k=AUD_K(aud),list=sec.data[k]=sec.data[k]||[];
+  let card=findCard(site.home,aud,p,oldName);const show=!!p.web&&!del;let msg;
+  if(show){
+    if(!card){card={};list.push(card);msg='انضافت بطاقة جديدة في موقع الوكالة.'}else msg='تحدّثت بطاقتها في موقع الوكالة.';
+    Object.assign(card,{cid:p.id,label:p.label||'',title:p.name,text:p.desc||'',items:p.points||'',pick:p.pick||card.pick||'',star:!!p.star});delete card.hidden;
+    if(p.star)list.forEach(c=>{if(c&&c!==card)c.star=false});
+  }else if(card){card.cid=p.id;card.hidden=true;msg=del?'انحذفت، واختفت بطاقتها من موقع الوكالة.':'اختفت بطاقتها من موقع الوكالة. ما انحذفت، وترجع إذا فعّلتي «تظهر في موقع الوكالة».'}
+  else msg=del?'انحذفت.':'انحفظت في الحاسبة فقط.';
+  const f=((site.request&&site.request.parts)||[]).flatMap(x=>x.fields||[]).find(x=>x.key==='pkg');
+  if(f&&Array.isArray(f.options)){
+    const pub=aud==='pub',sameAud=t=>pub===/\(دار نشر\)/.test(t);
+    let o=f.options.find(x=>x&&x.cid===p.id)||f.options.find(x=>x&&x.t&&!/^#/.test(x.t)&&sameAud(x.t)&&(baseT(x.t)===baseT(p.name)||(oldName&&baseT(x.t)===baseT(oldName))));
+    if(show){
+      if(!o){o={id:'o'+Date.now().toString(36)};const h=pub?-1:f.options.findIndex(x=>x&&/^#/.test(x.t||'')&&/دور|دار/.test(x.t));if(h>=0)f.options.splice(h,0,o);else f.options.push(o)}
+      o.t=p.name+(pub?' (دار نشر)':'');o.cid=p.id;delete o.hidden;
+    }else if(o){o.cid=p.id;o.hidden=true}
+  }
+  return {card:show?card:null,msg};
+}
+async function siteDo(aud,p,oldName,del){
+  if(!window.calcSite)throw new Error('سجّلي الدخول من لوحة التحكم أولًا');
+  const site=await window.calcSite.load();const r=applySite(site,aud,p,oldName,del);
+  await window.calcSite.publish(site,(del?'حذف':'تعديل')+' حملة «'+p.name+'» من حاسبة الحملات');return r;
+}
+function renderPTools(){
+  const p=S.presets[S.audience].find(x=>x.id===S.preset);
+  $('ptools').innerHTML=(p?`<button class="btn ghost small" type="button" data-pe="edit">تعديل «${esc(p.name)}»</button>`:'')+
+    `<button class="btn ghost small" type="button" data-pe="new">+ حملة جاهزة جديدة من اختياراتك الحالية</button>`;
+  renderPEdit();
+}
+async function openPE(mode){
+  const aud=S.audience,src=mode==='edit'?S.presets[aud].find(x=>x.id===S.preset):null;
+  if(mode==='edit'&&!src)return;
+  PE={mode,aud,id:src?src.id:null,busy:true,msg:'',err:false,picks:[],card:null,siteOk:false,armed:false,
+    d:{name:src?src.name:'',desc:src?src.desc||'':'',star:!!(src&&src.star),web:src?!!src.web:true,label:src?src.label||'':'',points:src?src.points||'':'',pick:src?src.pick||'':'',saveQ:mode==='new'}};
+  renderPEdit();$('pedit').scrollIntoView({block:'nearest',behavior:'smooth'});
+  try{
+    if(!window.calcSite)throw new Error('سجّلي الدخول من لوحة التحكم أولًا');
+    const site=await window.calcSite.load();PE.picks=sitePicks(site.request);PE.siteOk=true;
+    const card=src?findCard(site.home,aud,src):null;PE.card=card;
+    // what is live on the agency site wins: the form opens with the card's current wording
+    if(card){PE.d.label=card.label||'';PE.d.points=card.items||'';PE.d.pick=card.pick||'';if(card.text)PE.d.desc=card.text;if(card.title)PE.d.name=src.web?card.title:PE.d.name;PE.d.star=!!card.star||PE.d.star}
+  }catch(e){PE.msg='ما قدرت أفتح موقع الوكالة: '+(e.message||e)+'. التعديل ينحفظ في الحاسبة فقط.';PE.err=true}
+  if(!PE.d.points)PE.d.points=autoPoints(src?src.q:curQ());
+  if(!PE.d.pick)PE.d.pick=PE.picks[0]||'';
+  PE.busy=false;renderPEdit();
+}
+function renderPEdit(){
+  const box=$('pedit');if(!PE||PE.aud!==S.audience){box.innerHTML='';return}
+  const d=PE.d,dis=PE.busy?' disabled':'',picks=PE.picks.includes(d.pick)||!d.pick?PE.picks:[d.pick,...PE.picks];
+  const state=!PE.siteOk?'':d.web?(PE.card?(PE.card.hidden?'بطاقتها مخفية في موقع الوكالة، وبترجع تظهر لما تحفظين.':`مربوطة ببطاقة «${esc(PE.card.title)}» في موقع الوكالة. أي تعديل هنا يتغيّر هناك.`):'ما لها بطاقة في موقع الوكالة. لما تحفظين بتنضاف.'):(PE.card&&!PE.card.hidden?'لها بطاقة ظاهرة في موقع الوكالة. لو حفظتي كذا بتختفي من الموقع.':'ما تظهر في موقع الوكالة.');
+  box.innerHTML=`<div class="card pedit">
+   <h3>${PE.mode==='new'?'حملة جاهزة جديدة':'تعديل حملة جاهزة'} <small class="note" style="display:inline">(${PE.aud==='author'?'للمؤلفين':'لدور النشر'})</small></h3>
+   <div class="form">
+    <label class="field">اسم الحملة<input data-pf="name" value="${esc(d.name)}"${dis}></label>
+    <label class="field">وصف قصير<input data-pf="desc" value="${esc(d.desc)}"${dis}></label>
+   </div>
+   <label class="chk"><input type="checkbox" data-pf="star"${d.star?' checked':''}${dis}> الأكثر طلباً (تتميّز في الحاسبة وفي الموقع)</label>
+   ${PE.mode==='edit'?`<label class="chk"><input type="checkbox" data-pf="saveQ"${d.saveQ?' checked':''}${dis}> احفظي الخدمات والكميات المختارة الحين في هذه الحملة</label>`:'<p class="note">الخدمات والكميات المختارة الحين هي اللي بتنحفظ في الحملة.</p>'}
+   <div class="webbox" aria-disabled="${!PE.siteOk}">
+    <label class="chk"><input type="checkbox" data-pf="web"${d.web?' checked':''}${dis||(!PE.siteOk?' disabled':'')}> <b>تظهر في موقع الوكالة</b></label>
+    ${state?`<p class="note">${state}</p>`:''}
+    <div class="webin form"${d.web?'':' hidden'}>
+     <label class="field">كلمة فوق العنوان<input data-pf="label" value="${esc(d.label)}" placeholder="مثال: قبل الصدور"${dis}></label>
+     <label class="field">الخدمة اللي تنختار في نموذج الطلب<select data-pf="pick"${dis}>${picks.map(x=>`<option${x===d.pick?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
+     <label class="field wide" style="grid-column:1/-1">وش تشمل الحملة (كل نقطة في سطر)<textarea data-pf="points"${dis}>${esc(d.points)}</textarea>
+      <span><button class="btn ghost small" type="button" data-pe="auto"${dis}>اكتبيها من الخدمات</button></span></label>
+    </div>
+   </div>
+   ${PE.msg?`<p class="pmsg${PE.err?' err':''}" role="status">${esc(PE.msg)}</p>`:''}
+   <div class="row">
+    <button class="btn" type="button" data-pe="save"${dis}>${PE.busy?'لحظة…':'حفظ'}</button>
+    <button class="btn ghost" type="button" data-pe="close"${dis}>إغلاق</button>
+    ${PE.mode==='edit'?`<button class="btn danger small" type="button" data-pe="del"${dis} style="margin-inline-start:auto">${PE.armed?'اضغطي مرة ثانية للحذف':'حذف الحملة'}</button>`:''}
+   </div></div>`;
+}
+async function savePE(){
+  const d=PE.d;d.name=d.name.trim();if(!d.name){PE.msg='اكتبي اسم الحملة.';PE.err=true;return renderPEdit()}
+  const list=S.presets[PE.aud];if(list.some(x=>x.id!==PE.id&&baseT(x.name)===baseT(d.name))){PE.msg='فيه حملة ثانية بنفس الاسم.';PE.err=true;return renderPEdit()}
+  let p=PE.id?list.find(x=>x.id===PE.id):null;const oldName=p?p.name:null,wasWeb=!!(p&&p.web);
+  if(!p){p={id:'c'+Date.now().toString(36),q:{}};list.push(p)}
+  if(PE.mode==='new'||d.saveQ)p.q=curQ();
+  Object.assign(p,{name:d.name,desc:d.desc.trim(),star:!!d.star,web:PE.siteOk?!!d.web:!!p.web,label:d.label.trim(),points:d.points.trim(),pick:d.pick});
+  if(p.star)list.forEach(x=>{if(x!==p)x.star=false});
+  PE.id=p.id;PE.mode='edit';d.saveQ=false;S.preset=p.id;
+  if(!PE.siteOk||(!p.web&&!wasWeb&&!(PE.card&&!PE.card.hidden))){PE.msg=PE.siteOk?'انحفظت في الحاسبة.':'انحفظت في الحاسبة فقط.';PE.err=!PE.siteOk;all();return}
+  PE.busy=true;PE.msg='جارٍ الحفظ في موقع الوكالة…';PE.err=false;all();
+  try{const r=await siteDo(PE.aud,p,oldName,false);PE.card=r.card;PE.msg='انحفظت. '+r.msg;p.linked=true;save()}
+  catch(e){PE.msg='انحفظت في الحاسبة، لكن ما انحفظت في موقع الوكالة: '+(e.code||e.message||e);PE.err=true}
+  PE.busy=false;renderPEdit();
+}
+async function delPE(){
+  const list=S.presets[PE.aud],i=list.findIndex(x=>x.id===PE.id);if(i<0)return;const p=list[i];
+  PE.busy=true;PE.msg='جارٍ الحذف…';PE.err=false;renderPEdit();
+  let msg='انحذفت «'+p.name+'».';
+  if(PE.siteOk&&(p.web||PE.card)){try{await siteDo(PE.aud,p,null,true);msg+=' واختفت بطاقتها من موقع الوكالة.'}catch(e){PE.busy=false;PE.msg='ما انحذفت: ما قدرت أعدّل موقع الوكالة ('+(e.code||e.message||e)+').';PE.err=true;return renderPEdit()}}
+  list.splice(i,1);PE=null;if(S.preset===p.id)S.preset='custom';all();
+  $('ptools').insertAdjacentHTML('beforeend',`<p class="note" role="status" style="flex-basis:100%">${esc(msg)}</p>`);
+}
+$('ptools').addEventListener('click',e=>{const b=e.target.closest('[data-pe]');if(b)openPE(b.dataset.pe)});
+$('pedit').addEventListener('input',e=>{const k=e.target.dataset.pf;if(!k||!PE)return;PE.d[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;
+  if(k==='web'||k==='star'||k==='saveQ'){PE.armed=false;renderPEdit()}});
+$('pedit').addEventListener('click',e=>{const b=e.target.closest('[data-pe]');if(!b||!PE||PE.busy)return;const a=b.dataset.pe;
+  if(a==='close'){PE=null;renderPEdit()}
+  else if(a==='save')savePE();
+  else if(a==='auto'){const p=S.presets[PE.aud].find(x=>x.id===PE.id);PE.d.points=autoPoints(PE.mode==='new'||PE.d.saveQ||!p?curQ():p.q);renderPEdit()}
+  else if(a==='del'){if(!PE.armed){PE.armed=true;renderPEdit();setTimeout(()=>{if(PE&&PE.armed){PE.armed=false;renderPEdit()}},4000)}else{PE.armed=false;delPE()}}});
+/* agency site → calculator: a card edited, hidden, deleted or added in the agency page editor shows up here.
+   Card cid = preset id. A preset that was seen on the site (linked) and whose card is gone gets deleted here too. */
+window.calcPullSite=function(site){
+  const sec=campSec(site.home);if(!sec)return false;
+  const log={upd:[],add:[],del:[],off:[],svc:[]},qChanged=new Set();let needWrite=false;
+  // كل ميزة مكتوبة في بطاقة حملة ظاهرة بالوكالة تنضاف باسمها في «٣. الخدمات» بدون سعر، والمديرة تحط السعر.
+  // والميزة اللي انضافت مرة ما ترجع لو انحذفت من الخدمات.
+  const norm=t=>String(t||'').replace(/\s+/g,' ').trim();
+  const feat=line=>{const t=norm(line),m=t.match(/^(.*\S)\s*\((\d{1,3})\)$/);return m?{t:m[1].trim().slice(0,120),n:Math.max(1,+m[2])}:{t:t.slice(0,120),n:1}};
+  const have=new Set(allItems().map(i=>norm(i.name)).concat('مقاطع من صنّاع محتوى'));
+  const seenSvc=new Set(Array.isArray(S.svcSeen)?S.svcSeen:[]);let newSeen=false;
+  ['a','b'].forEach(k=>(sec.data[k]||[]).forEach(c=>{
+    if(!c||!c.title||c.hidden)return;
+    String(c.items||'').split('\n').forEach(line=>{
+      const {t}=feat(line);if(!t)return;
+      if(!have.has(t)&&!seenSvc.has(t)){
+        let id='c'+Date.now()+String(Math.floor(Math.random()*1000)).padStart(3,'0');while(S.custom.some(x=>x.id===id))id='c'+(Date.now()+Math.floor(Math.random()*1e6));
+        S.custom.push({id,name:t,fee:0,nf:true});have.add(t);log.svc.push(t);
+      }
+      if(!seenSvc.has(t)){seenSvc.add(t);newSeen=true}
+    });
+  }));
+  if(newSeen)S.svcSeen=[...seenSvc].slice(-500);
+  // خدمات الحملة الجاهزة = مميزات بطاقتها في الوكالة (كل ميزة خدمة بنفس الاسم، والرقم بين قوسين = الكمية)
+  const byName=new Map(allItems().map(i=>[norm(i.name),i.id]));byName.set('مقاطع من صنّاع محتوى','clip');
+  // ميزة مكتوب جنبها «(اختياري)» ما تنحسب في سعر الحملة (تبقى في «٣. الخدمات» تضيفينها لو العميل طلبها)
+  const cardQ=c=>{const q={};String(c.items||'').split('\n').forEach(line=>{if(/\(\s*اختياري\s*\)/.test(line))return;const {t,n}=feat(line);const id=t&&byName.get(t);if(id)q[id]=Math.min(999,(q[id]||0)+n)});return q};
+  ['author','pub'].forEach(aud=>{
+    const list=S.presets[aud],cards=(sec.data[AUD_K(aud)]||[]).filter(c=>c&&c.title);
+    const ids=new Set(cards.map(c=>c.cid).filter(Boolean)),seen=new Set();
+    cards.forEach(c=>{
+      let p=c.cid?list.find(x=>x.id===c.cid):null;
+      if(!p){p=list.find(x=>!seen.has(x.id)&&!ids.has(x.id)&&baseT(x.name)===baseT(c.title));
+        if(p&&c.cid&&p.id!==c.cid){if(S.preset===p.id)S.preset=c.cid;p.id=c.cid}}
+      if(!p){if(c.hidden)return;p={id:c.cid||'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),q:{},name:c.title};list.push(p);log.add.push(c.title)}
+      if(c.cid!==p.id){c.cid=p.id;needWrite=true} // the card remembers its campaign, so a later rename keeps the link
+      seen.add(p.id);
+      const snap=()=>JSON.stringify([p.name,p.desc,p.label,p.points,p.pick,!!p.star,!!p.web,p.q||{}]),before=snap();
+      p.linked=true;
+      if(c.hidden){if(p.web)log.off.push(p.name);p.web=false;return}
+      const cq=cardQ(c);
+      Object.assign(p,{name:c.title,desc:c.text||'',label:c.label||'',points:c.items||'',pick:c.pick||p.pick||'',star:!!c.star,web:true});
+      if(Object.keys(cq).length){if(JSON.stringify(cq)!==JSON.stringify(p.q||{}))qChanged.add(p.id);p.q=cq;}
+      if(before!==snap()&&!log.add.includes(c.title))log.upd.push(p.name);
+    });
+    for(let i=list.length-1;i>=0;i--){const p=list[i];if(seen.has(p.id))continue;
+      if(p.linked){log.del.push(p.name);list.splice(i,1);if(S.preset===p.id)S.preset='custom'}
+      else if(p.web){p.web=false;log.off.push(p.name)}}
+  });
+  const parts=[log.svc.length?'انضافت في «٣. الخدمات» بدون سعر: '+log.svc.join('، ')+' (حطي سعرها)':'',log.add.length?'انضافت: '+log.add.join('، '):'',log.upd.length?'تعدّلت: '+log.upd.join('، '):'',log.off.length?'انخفت من الموقع: '+log.off.join('، '):'',log.del.length?'انحذفت: '+log.del.join('، '):''].filter(Boolean);
+  // الحملة المفتوحة الحين تغيّرت خدماتها: تتحدّث قدامك (إلا لو تسعّرين طلب، عشان ما يتغيّر عرضه)
+  if(qChanged.has(S.preset)&&!(typeof REQ!=='undefined'&&REQ)){const pid=S.preset;applyPreset(pid);}
+  if(!parts.length){save();return needWrite}
+  if(PE&&!S.presets[PE.aud].some(x=>x.id===PE.id))PE=null;
+  all();
+  $('ptools').insertAdjacentHTML('beforeend',`<p class="note" role="status" style="flex-basis:100%">تحدّثت الحملات الجاهزة من موقع الوكالة. ${esc(parts.join(' · '))}${log.add.length?'. الحملات الجديدة اختاري خدماتها وكمياتها من «تعديل».':''}</p>`);
+  return needWrite;
+};
 /* ---------- events ---------- */
 document.querySelector('.maintabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;
   document.querySelectorAll('.maintabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
-  ['camp','mk','agr','set','acc'].forEach(t=>$('p-'+t).hidden=t!==b.dataset.tab);document.body.classList.toggle('acc-on',b.dataset.tab==='acc');if(b.dataset.tab==='acc')renderAcc();});
-function setAud(a){S.audience=a;const p=PRESETS[a].find(x=>x.star)||PRESETS[a][0];applyPreset(p.id);}
-function applyPreset(id){S.preset=id;const p=PRESETS[S.audience].find(x=>x.id===id);
+  ['req','camp','mk','agr','set','acc'].forEach(t=>$('p-'+t).hidden=t!==b.dataset.tab);document.body.classList.toggle('acc-on',b.dataset.tab==='acc');if(b.dataset.tab==='acc')renderAcc();});
+function setAud(a){S.audience=a;PE=null;const p=S.presets[a].find(x=>x.star)||S.presets[a][0];applyPreset(p?p.id:'custom');}
+function applyPreset(id){S.preset=id;if(PE&&PE.id!==id)PE=null;const p=S.presets[S.audience].find(x=>x.id===id);
   if(p){const {clip=0,...q}=p.q;S.qty={...q};S.mq={general:clip};}else{S.qty={};S.mq={};}S.books=1;$('books').value=1;all();}
 $('aud-author').onclick=()=>setAud('author');$('aud-pub').onclick=()=>setAud('pub');
-$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)applyPreset(b.dataset.p)});
+$('presets').addEventListener('click',e=>{
+  if(e.target.closest('[data-ptog]')){PRESET_OPEN=!PRESET_OPEN;renderPresets();return}
+  const b=e.target.closest('[data-p]');if(b){PRESET_OPEN=false;applyPreset(b.dataset.p)}});
 function onStep(e){const b=e.target.closest('button[data-d]');if(!b)return;const map=b.dataset.k==='m'?S.mq:S.qty;
   map[b.dataset.id]=Math.max(0,(map[b.dataset.id]||0)+Number(b.dataset.d));all();}
 function onQty(e){const t=e.target;if(!t.dataset.k)return;(t.dataset.k==='m'?S.mq:S.qty)[t.dataset.id]=num(t.value);
@@ -655,7 +935,7 @@ $('mkItems').addEventListener('input',e=>{const id=e.target.dataset.pm;if(!id)re
   if(id==='general')S.general=val;else{const m=S.marketers.find(x=>x.id===id);if(m)m.price=val;}
   renderPresets();renderMkTable();renderSlip();save();});
 $('items').addEventListener('input',e=>{const id=e.target.dataset.pf;if(!id)return;const c=S.custom.find(x=>x.id===id);
-  if(c)c.fee=num(e.target.value);else S.fees[id]=num(e.target.value);renderPresets();renderFeeTable();renderSlip();save();});
+  if(c){c.fee=num(e.target.value);if(c.nf&&String(e.target.value).trim()!=='')delete c.nf;}else S.fees[id]=num(e.target.value);renderPresets();renderFeeTable();renderSlip();save();});
 $('items').addEventListener('input',e=>{const id=e.target.dataset.pd;if(!id)return;S.dcost[id]=num(e.target.value);renderPresets();renderFeeTable();renderSlip();save();});
 $('feeTable').addEventListener('input',e=>{const id=e.target.dataset.dc;if(!id)return;S.dcost[id]=num(e.target.value);renderPresets();renderItems();renderSlip();save();});
 ['dsMode','dsModeQ'].forEach(i=>$(i).onchange=e=>{S.dsMode=e.target.value;all();});
@@ -674,7 +954,7 @@ $('mkTable').addEventListener('click',e=>{const b=e.target.closest('[data-del]')
   if(b.dataset.confirm!=='1'){b.dataset.confirm='1';b.textContent='تأكيد الحذف';return;}
   S.marketers=S.marketers.filter(m=>m.id!==b.dataset.del);delete S.mq[b.dataset.del];all();});
 $('feeTable').addEventListener('input',e=>{const id=e.target.dataset.fee;if(!id)return;const c=S.custom.find(x=>x.id===id);
-  if(c)c.fee=num(e.target.value);else S.fees[id]=num(e.target.value);renderPresets();renderItems();renderMkItems();renderSlip();save();});
+  if(c){c.fee=num(e.target.value);if(c.nf&&String(e.target.value).trim()!=='')delete c.nf;}else S.fees[id]=num(e.target.value);renderPresets();renderItems();renderMkItems();renderSlip();save();});
 $('feeTable').addEventListener('click',e=>{const b=e.target.closest('[data-delsvc]');if(!b)return;
   S.custom=S.custom.filter(c=>c.id!==b.dataset.delsvc);delete S.qty[b.dataset.delsvc];all();});
 ['myPct','dsPct'].forEach(k=>{const h=(src,dst)=>()=>{S[k]=num($(src).value);$(dst).value=S[k];renderPresets();renderSlip();save();};
@@ -783,10 +1063,161 @@ $('wsTable').addEventListener('click',e=>{const b=e.target.closest('[data-delws]
 $('accPeriod').onchange=e=>{accP=e.target.value;renderAcc();};
 $('capital').onchange=e=>{S.capital=num(e.target.value);save();renderAcc();};
 $('goal').onchange=e=>{S.goal=num(e.target.value);save();renderAcc();};
+/* ---------- الاتفاقيات المحفوظة: «حفظ هذي الاتفاقية» يحفظ النص اللي في المربع، والقائمة تفصل الموافق عليها عن السابقة ---------- */
+let AGRS=null, AGRF='all';
+const agrWhen=d=>{try{const t=d&&d.toDate?d.toDate():null;return t?new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short',year:'numeric'}).format(t):''}catch(e){return ''}};
+function renderAgrs(){
+  const box=$('agrList');if(!box)return;
+  if(!window.calcAgr){box.innerHTML='<p class="note">سجّلي الدخول عشان تطلع الاتفاقيات المحفوظة.</p>';return}
+  if(!AGRS){box.innerHTML='<p class="note">جارٍ التحميل…</p>';return}
+  const L=AGRS.filter(a=>AGRF==='all'||(AGRF==='yes'?a.approved:!a.approved));
+  box.innerHTML=L.length?L.map(a=>`<div class="agr-row${a.approved?' ok':''}"><div class="agr-t"><b>${esc(a.title||'اتفاقية')}</b><small>${esc([a.reqId&&'طلب #'+String(a.reqId).slice(0,6).toUpperCase(),a.client,a.book&&'«'+a.book+'»',agrWhen(a.at)].filter(Boolean).join(' · '))}</small></div>
+    <span class="agr-st">${a.approved?'وافق العميل'+(a.approvedAt?' · '+esc(agrWhen(a.approvedAt)):''):'بدون موافقة'}</span>
+    <div class="agr-b"><button class="ghost small" type="button" data-agv="${a.id}">عرض</button><button class="ghost small" type="button" data-agok="${a.id}">${a.approved?'إلغاء الموافقة':'وافق العميل'}</button><button class="x" type="button" data-agdel="${a.id}">حذف</button></div></div>`).join(''):'<p class="note">ما فيه اتفاقيات هنا.</p>';
+}
+async function loadAgrs(){if(!window.calcAgr)return renderAgrs();try{AGRS=await window.calcAgr.list()}catch(e){AGRS=[]}renderAgrs()}
+window.calcAgrReady=loadAgrs;
+setTimeout(()=>{if(!window.calcAgr)renderAgrs()},4000);   // بدون دخول: رسالة بدل «جارٍ التحميل»
+$('agrSave').onclick=async()=>{const t=$('out').value.trim(),m=$('agrMsg');if(!t){m.textContent='المربع فاضي. أنشئي الاتفاقية أول.';return}
+  if(!window.calcAgr){m.textContent='سجّلي الدخول أول.';return}
+  const rq=(typeof REQ!=='undefined'&&REQ)?REQ:null;   // الاتفاقية تنربط بالطلب المفتوح في الحاسبة
+  try{const v={title:($('outTitle').textContent||'اتفاقية').trim().slice(0,120),client:(S.agr.client||(rq&&rq.name)||'').slice(0,200),book:(S.agr.book||(rq&&rq.book)||'').slice(0,200),text:t.slice(0,190000)};if(rq)v.reqId=rq.id;
+    await window.calcAgr.add(v);
+    m.textContent='انحفظت'+(rq?' ومربوطة بطلب #'+String(rq.id).slice(0,6).toUpperCase():'')+'. تلقينها تحت في «الاتفاقيات المحفوظة».';await loadAgrs();}catch(e){m.textContent='ما انحفظت: '+(e.code||e.message)}};
+document.querySelector('.agrf').addEventListener('click',e=>{const b=e.target.closest('[data-agf]');if(!b)return;AGRF=b.dataset.agf;
+  document.querySelectorAll('.agrf [data-agf]').forEach(x=>x.setAttribute('aria-selected',x===b));renderAgrs();});
+$('agrList').addEventListener('click',async e=>{
+  const v=e.target.closest('[data-agv]'),ok=e.target.closest('[data-agok]'),dl=e.target.closest('[data-agdel]');
+  if(v){const a=AGRS.find(x=>x.id===v.dataset.agv);if(a){$('out').value=a.text||'';$('outTitle').textContent=a.title||'النص الجاهز';$('out').scrollIntoView({block:'center',behavior:'smooth'})}return}
+  if(ok){const a=AGRS.find(x=>x.id===ok.dataset.agok);if(!a)return;
+    if(!a.approved&&a.reqId){const r=(REQS||[]).find(x=>x.id===a.reqId),st=r&&stageOf(r);
+      if(st==='pricing'){
+        if(REQ&&REQ.id===a.reqId){await answerReq(true);return}   // نفس زر «العميل وافق» في الطلب: الطلب للتجهيز + الحسابات + الاتفاقية
+        alert('هذي الاتفاقية لطلب #'+String(a.reqId).slice(0,6).toUpperCase()+' وهو للحين بالتسعير. افتحيه من تبويب «الطلبات» ← «سعّري»، وبعدها اضغطي «وافق العميل» هنا أو «العميل وافق» فوق، والاثنين يتعلّمون مع بعض.');return}
+      if(st==='refused'||st==='rejected'){if(!confirm('الطلب المربوط بهالاتفاقية مقفول (العميل اعتذر أو انرفض). تعلّمينها موافق عليها كذا؟'))return}}
+    try{await window.calcAgr.approve(a.id,!a.approved);await loadAgrs()}catch(err){alert('ما انحفظ: '+(err.code||err.message))}return}
+  if(dl){if(dl.dataset.confirm!=='1'){dl.dataset.confirm='1';dl.textContent='تأكيد الحذف';return}try{await window.calcAgr.del(dl.dataset.agdel);await loadAgrs()}catch(err){alert('ما انحذفت: '+(err.code||err.message))}}
+});
+/* «حفظ كحملة مباعة» من تبويب الحملة: نفس «إضافة العرض الحالي» في الحسابات، مع اسم العميل */
+$('soldBtn').onclick=()=>{const r=calc(S.qty,S.mq,S.books),m=$('soldMsg');if(!r.price){m.textContent='السعر صفر. اختاري الحملة أو الخدمات أولًا.';return;}
+  if(typeof REQ!=='undefined'&&REQ){m.textContent='هذي حملة طلب من الموقع: لما يوافق العميل اضغطي «العميل وافق ← التجهيز» فوق، وتنضاف للحسابات لحالها. (عشان ما تنحسب مرتين)';return;}
+  const tt=title()+(r.books>1?` × ${r.books}`:''),last=(S.deals||[]).slice(-1)[0];
+  if(last&&last.sold&&last.title===tt&&last.price===r.price&&Date.now()-Number(String(last.id).slice(1))<60000&&!confirm('نفس الحملة انحفظت قبل شوي. تحفظينها مرة ثانية؟'))return;
+  let cl=(S.agr.client||'').trim();if(!cl){cl=(prompt('اسم العميل (اختياري):','')||'').trim();if(cl){S.agr.client=cl;const ci=$('a-client');if(ci)ci.value=cl;}}
+  S.deals=S.deals||[];S.deals.push({id:'d'+Date.now(),date:isoDay(),client:cl,title:title()+(r.books>1?` × ${r.books}`:''),
+    price:r.price,mk:Math.round(r.mk),des:Math.round(r.des),me:Math.round(r.me),got:0,costsPaid:false,meTaken:false,sold:true});
+  save();m.textContent='انحفظت كحملة مباعة'+(cl?' لـ'+cl:'')+' بسعر '+fmt(r.price)+' ر.س. تلقينها في تبويب «الحسابات».';setTimeout(()=>{if(m)m.textContent=''},8000);};
 $('addDeal').onclick=()=>{const r=calc(S.qty,S.mq,S.books);if(!r.price){alert('العرض الحالي سعره صفر. اختاري الحملة من تبويب «الحملة» أولًا.');return;}
   S.deals=S.deals||[];S.deals.push({id:'d'+Date.now(),date:isoDay(),client:S.agr.client||'',title:title()+(r.books>1?` × ${r.books}`:''),
     price:r.price,mk:Math.round(r.mk),des:Math.round(r.des),me:Math.round(r.me),got:0,costsPaid:false,meTaken:false});
   accP='all';save();renderAcc();};
+
+/* ---------- طلبات الخدمة (المرحلة ٣ من ٥: التسعير) ----------
+   الطلب المقبول من لوحة الوكالة يطلع في «الطلبات». «سعّري» يعبّي الحملة من الطلب، و«احفظي السعر» يحفظه في الطلب،
+   و«العميل وافق» ينقله لـ«قيد التجهيز» ويضيفه في الحسابات، و«العميل اعتذر» يقفله. الطلب المربوط ما ينحفظ في بيانات الحاسبة. */
+const stageOf=d=>d.stage||(d.state==='rejected'?'rejected':d.state==='approved'?'prep':d.agencyOk?'pricing':'new');
+let REQ=null,REQS=[];
+const rqEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rqWa=v=>{let n=String(v||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);if(n.startsWith('05')&&n.length===10)n='966'+n.slice(1);return n};
+const rqWants=d=>[...(d.services||[]).map(x=>x.s+(x.d?` (${x.d})`:'')),...(d.picks||[])].join('، ');
+/* حملة مُباعة لكل طلب وافق عليه العميل (من الحاسبة أو من لوحة الوكالة). لو موجودة تتحدّث بالسعر المتفق عليه */
+function upsertDeal(r,q){S.deals=S.deals||[];let dl=S.deals.find(x=>x.reqId===r.id);
+  const v={client:r.name||'',title:q.title,price:q.price,mk:q.mk,des:q.des,me:q.me};
+  if(dl)Object.assign(dl,v);else{dl={id:'d'+Date.now()+Math.random().toString(36).slice(2,5),reqId:r.id,date:isoDay(),...v,got:0,costsPaid:false,meTaken:false};S.deals.push(dl)}
+  save();return dl.id}
+let firstList=true;
+window.calcReqList=list=>{
+  REQS=list;const p=list.filter(d=>stageOf(d)==='pricing');
+  if(window.calcReq)list.filter(d=>d.answer==='yes'&&d.quote&&d.quote.price&&!d.dealId&&['prep','done'].includes(stageOf(d))).forEach(d=>{const id=upsertDeal(d,d.quote);window.calcReq.set(d.id,{dealId:id}).catch(()=>{})});
+  if(firstList){firstList=false;if(window.calcSyncQuotes)window.calcSyncQuotes()}
+  $('reqCount').hidden=!p.length;$('reqCount').textContent=p.length;
+  $('reqList').innerHTML=p.length?p.map(d=>`<div class="rq-card"><h4><span class="rref">#${rqEsc(String(d.id||'').slice(0,6).toUpperCase())}</span>${rqEsc(d.name||'بدون اسم')}${d.book?` · «${rqEsc(d.book)}»`:''}</h4>
+    <div class="m">${[d.who,d.pkg&&('حملة: '+d.pkg),rqWants(d)&&('طلب: '+rqWants(d)),d.budget&&('الميزانية: '+d.budget)].filter(Boolean).map(rqEsc).join(' · ')}</div>
+    ${d.notes?`<div class="m">${rqEsc(d.notes)}</div>`:''}
+    <div class="r">${d.quote&&d.quote.price?`<span class="rq-tag w">بانتظار رد العميل · ${fmt(d.quote.price)} ر.س</span>`:'<span class="rq-tag">ما تسعّر بعد</span>'}
+    <button class="btn small" type="button" data-rq="${rqEsc(d.id)}">سعّري</button></div></div>`).join(''):'<p class="rq-hint">ما فيه طلبات تنتظر التسعير. أول ما تقبلين طلب من لوحة الوكالة يطلع هنا.</p>';
+  if(REQ){const n=list.find(x=>x.id===REQ.id);if(n){REQ=n;renderReqBar()}}
+};
+$('reqList').addEventListener('click',e=>{const b=e.target.closest('[data-rq]');if(!b)return;const d=REQS.find(x=>x.id===b.dataset.rq);if(d)window.calcOpenReq(d)});
+window.calcOpenReq=async d=>{
+  if(!REQ)window._calcKeep=JSON.stringify({audience:S.audience,preset:S.preset,qty:S.qty,mq:S.mq,books:S.books,ad:S.ad,agr:{client:S.agr.client,book:S.agr.book,author:S.agr.author}});
+  REQ=d;
+  if(d.quote&&d.quote.qty){S.audience=d.quote.aud||S.audience;S.preset=d.quote.preset||'custom';S.qty={...d.quote.qty};S.mq={...(d.quote.mq||{})};S.books=d.quote.books||1;S.ad=d.quote.ad||0;$('books').value=S.books;$('adbudget').value=S.ad;}
+  else{
+    S.audience=(d.who==='دار نشر'||/\(دار نشر\)/.test(d.pkg||''))?'pub':'author';
+    let pid=null;
+    if(d.pkg&&window.calcSite){try{const s=await window.calcSite.load();const f=(s.request.parts||[]).flatMap(p=>p.fields||[]).find(x=>x.key==='pkg');const o=f&&(f.options||[]).find(o=>o&&o.t===d.pkg);if(o&&o.cid)pid=o.cid}catch(e){}}
+    const base=t=>String(t||'').replace(/\s*\(.*\)\s*$/,'').trim();
+    const ps=S.presets[S.audience]||[];if(!ps.some(p=>p.id===pid)){const p=ps.find(p=>base(p.name)===base(d.pkg));pid=p?p.id:null}
+    S.ad=0;$('adbudget').value=0;
+    if(pid)applyPreset(pid);else{S.preset='custom';S.qty={};S.mq={};S.books=1;$('books').value=1}
+  }
+  S.agr.client=d.name||'';S.agr.book=d.book||'';S.agr.author=d.who==='مؤلف'?(d.name||''):'';
+  renderAgr();all();
+  document.querySelector('.maintabs [data-tab="camp"]').click();renderReqBar();window.scrollTo(0,0);
+};
+function presetQ(aud,id){const p=(S.presets[aud]||[]).find(x=>x.id===id);if(!p)return null;const {clip=0,...q}=p.q||{};return {qty:{...q},mq:{general:clip},name:p.name}}
+const sameQ=(a,b)=>{const k=o=>JSON.stringify(Object.keys(o||{}).filter(x=>Number(o[x])).sort().map(x=>[x,Number(o[x])]));return k(a)===k(b)};
+function quoteObj(){const r=calc(S.qty,S.mq,S.books),pq=presetQ(S.audience,S.preset);return {fromPreset:!!(pq&&sameQ(pq.qty,S.qty)&&sameQ(pq.mq,S.mq)),price:Math.round(r.price),title:title()+(r.books>1?` × ${r.books}`:''),lines:slipRows(r).map(([n,c])=>[n,Math.round(c)]),
+  books:r.books,ad:S.ad||0,deposit:num(S.agr.deposit),aud:S.audience,preset:S.preset,qty:{...S.qty},mq:{...S.mq},text:quoteText(),mk:Math.round(r.mk),des:Math.round(r.des),me:Math.round(r.me)}}
+function renderReqBar(){
+  const bar=$('reqBar');if(!REQ){bar.innerHTML='';return}
+  const d=REQ,st=stageOf(d),q=d.quote,n=rqWa(d.phone);
+  bar.innerHTML=`<div class="rq-bar"><h4>تسعّرين طلب <span class="rref">#${rqEsc(String(d.id||'').slice(0,6).toUpperCase())}</span>: ${rqEsc(d.name||'')}${d.book?` · «${rqEsc(d.book)}»`:''}</h4>
+    <div class="m">${rqWants(d)?'العميل طلب: '+rqEsc(rqWants(d)):''}${d.pkg?' · الحملة: '+rqEsc(d.pkg):''}${d.notes?'<br>'+rqEsc(d.notes):''}</div>
+    <div class="m">${st!=='pricing'?'<b>الطلب الحين: '+({prep:'قيد التجهيز',done:'مكتمل',refused:'العميل اعتذر',rejected:'مرفوض',new:'جديد'}[st]||st)+'</b> · ':''}${q&&q.price?'السعر المحفوظ: '+fmt(q.price)+' ر.س':'عدّلي الحملة تحت، وبعدها احفظي السعر.'}</div>
+    <div class="r">${st==='pricing'?'<button class="btn small" type="button" id="rqSave">احفظي السعر في الطلب</button>':''}
+      ${n.length>=10?`<a class="btn small ghost" target="_blank" rel="noopener" id="rqWa" href="#">أرسلي العرض بالواتساب</a>`:''}
+      ${st==='pricing'?`<button class="btn small" type="button" id="rqYes">العميل وافق ← التجهيز</button><button class="btn small danger" type="button" id="rqNo">العميل اعتذر</button>`:''}
+      <button class="btn small ghost" type="button" id="rqOff">فك الربط</button><span class="rq-ok" id="rqMsg" role="status"></span></div>
+    ${st==='pricing'?`<textarea id="rqNote" placeholder="لو اعتذر: السبب (اختياري)">${rqEsc(d.answerNote||'')}</textarea>`:''}</div>`;
+  if($('rqSave'))$('rqSave').onclick=()=>saveQuote().then(()=>msg('انحفظ السعر في الطلب.'));
+  if($('rqWa'))$('rqWa').onclick=e=>{e.currentTarget.href='https://wa.me/'+n+'?text='+encodeURIComponent(quoteText());};
+  if($('rqYes'))$('rqYes').onclick=()=>answerReq(true);
+  if($('rqNo'))$('rqNo').onclick=()=>answerReq(false);
+  $('rqOff').onclick=()=>{REQ=null;renderReqBar();if(history.replaceState)history.replaceState(null,'',location.pathname);
+    try{const k=JSON.parse(window._calcKeep||'null');if(k){Object.assign(S,{audience:k.audience,preset:k.preset,qty:k.qty,mq:k.mq,books:k.books,ad:k.ad});S.agr={...S.agr,...k.agr};$('books').value=S.books;$('adbudget').value=S.ad;renderAgr();all();}}catch(e){}window._calcKeep=null;};
+}
+/* الأسعار تتغير مع الحاسبة: أي طلب متسعّر وينتظر رد العميل يتحسب من جديد بأسعار الحاسبة الحالية. لو سعره كان الحملة الجاهزة كما هي،
+   ياخذ محتوى الحملة الحالي بعد (لو عدّلتي الحملة أو اسمها). لو عدّلتي كمياته بيدك، تبقى كمياته.
+   الطلب اللي وافق عليه العميل يبقى على السعر المتفق عليه. */
+let syncT=null;
+window.calcSyncQuotes=()=>{clearTimeout(syncT);syncT=setTimeout(()=>{
+  if(!window.calcReq||(window.calcStale&&window.calcStale()))return;
+  REQS.filter(r=>stageOf(r)==='pricing'&&r.quote&&r.quote.qty&&!r.answer).forEach(r=>{
+    const q0=r.quote;if(q0.preset&&q0.preset!=='custom'&&!(S.presets[q0.aud]||[]).some(p=>p.id===q0.preset))return;
+    const keep={audience:S.audience,preset:S.preset,qty:S.qty,mq:S.mq,books:S.books,ad:S.ad,agr:S.agr};
+    const pq=q0.fromPreset?presetQ(q0.aud,q0.preset):null;
+    // الحملة فيها خدمة جديدة ما انحط سعرها: عرض العميل يبقى زي ما هو لين تتسعّر
+    if(pq&&Object.keys(pq.qty).some(id=>(S.custom.find(x=>x.id===id)||{}).nf))return;
+    let q;try{Object.assign(S,{audience:q0.aud||S.audience,preset:q0.preset||'custom',qty:pq?pq.qty:{...q0.qty},mq:pq?pq.mq:{...(q0.mq||{})},books:q0.books||1,ad:q0.ad||0,agr:{...S.agr,deposit:q0.deposit}});q=quoteObj();}
+    finally{Object.assign(S,keep)}
+    if(q&&q.price&&(q.price!==q0.price||q.title!==q0.title||JSON.stringify(q.lines)!==JSON.stringify(q0.lines))){r.quote=q;window.calcReq.set(r.id,{quote:q,'times.repriced':window.calcReq.ts()}).catch(()=>{});}
+  });
+},1500)};
+function msg(t){const m=$('rqMsg');if(m)m.textContent=t}
+async function saveQuote(){
+  if(!REQ||!window.calcReq){alert('ما فيه اتصال بقاعدة البيانات.');throw new Error('offline')}
+  const r=calc(S.qty,S.mq,S.books);if(!r.price){alert('السعر صفر. اختاري الحملة أو العناصر أول.');throw new Error('zero')}
+  const q=quoteObj();await window.calcReq.set(REQ.id,{quote:q,'times.priced':window.calcReq.ts()});REQ={...REQ,quote:q};return q;
+}
+async function answerReq(yes){
+  if(!REQ)return;
+  if(!confirm(yes?'العميل وافق على السعر؟ الطلب ينتقل لـ«قيد التجهيز» وينضاف في الحسابات.':'العميل اعتذر؟ الطلب يتقفل.'))return;
+  try{
+    const C=window.calcReq,ts=C.ts();
+    if(yes){
+      const q=await saveQuote();const dealId=upsertDeal(REQ,q);
+      await C.set(REQ.id,{answer:'yes',stage:'prep',state:'approved',dealId,'times.answered':ts,'times.prep':ts});
+      // اتفاقيات هذا الطلب تتعلّم «وافق العميل» معه
+      let na=0;if(window.calcAgr&&AGRS){for(const a of AGRS.filter(x=>x.reqId===REQ.id&&!x.approved)){try{await window.calcAgr.approve(a.id,true);na++}catch(e){}}if(na)loadAgrs();}
+      msg('تمام، الطلب انتقل للتجهيز وانضاف في «الحسابات»'+(na?' وتعلّمت اتفاقيته موافق عليها':'')+'.');
+    }else{
+      await C.set(REQ.id,{answer:'no',answerNote:($('rqNote')&&$('rqNote').value.trim().slice(0,500))||'',stage:'refused',state:'rejected','times.answered':ts,'times.closed':ts});
+      msg('تقفل الطلب: العميل اعتذر.');
+    }
+  }catch(e){if(e&&e.message!=='zero'&&e.message!=='offline')alert('ما انحفظ: '+(e.code||e.message))}
+}
 $('dealTable').addEventListener('change',e=>{const t=e.target,d=(S.deals||[]).find(x=>x.id===t.dataset.dl);if(!d)return;const f=t.dataset.f;
   d[f]=t.type==='checkbox'?t.checked:(f==='price'||f==='got')?num(t.value):t.value;save();renderAcc();});
 $('dealTable').addEventListener('click',e=>{const b=e.target.closest('[data-deldeal]');if(!b)return;
@@ -804,17 +1235,18 @@ $('doBackup').onclick=()=>{const {marketers,custom,fees,general,myPct,mkUp,dsPct
   $('backup').value=txt;copyText(txt,$('doBackup'),'نسخ النسخة الاحتياطية',$('backup'));$('backupMsg').textContent='';};
 $('doRestore').onclick=()=>{try{const d=JSON.parse($('backup').value);if(!d||!Array.isArray(d.marketers))throw 0;
   S.marketers=d.marketers;S.custom=d.custom||[];S.fees={...DEFAULT_FEES,...(d.fees||{})};
-  ['general','myPct','mkUp','dsPct','round','dsMode','dcost','ad','capital','goal','deals','expenses','waste'].forEach(k=>{if(d[k]!=null)S[k]=d[k]});$('adbudget').value=S.ad;S.agr={...S.agr,...(d.agr||{})};
+  ['general','myPct','mkUp','dsPct','round','dsMode','dcost','ad','capital','goal','deals','expenses','waste','presets'].forEach(k=>{if(d[k]!=null)S[k]=d[k]});$('adbudget').value=S.ad;S.agr={...S.agr,...(d.agr||{})};
   renderAgr();all();renderAcc();$('backupMsg').textContent=`تم استرجاع ${d.marketers.length} مسوّق.`;}
   catch(e){$('backupMsg').textContent='النص غير صحيح. تأكدي أنك ألصقتِ النسخة الاحتياطية كاملة.';}};
 $('books').value=S.books;$('adbudget').value=S.ad;renderAgr();all();
 // تحميل البيانات من قاعدة البيانات (يستدعيه js/calc-cloud.js)
 window.calcState=()=>S;
-window.calcLoad=s=>{S={...fresh(),...s,fees:{...DEFAULT_FEES,...(s.fees||{})},dcost:{...DEFAULT_DCOST,...(s.dcost||{})},agr:{...fresh().agr,...(s.agr||{})}};
+window.calcLoad=s=>{S={...fresh(),...s,fees:{...DEFAULT_FEES,...(s.fees||{})},dcost:{...DEFAULT_DCOST,...(s.dcost||{})},agr:{...fresh().agr,...(s.agr||{})}};fixPresets();PE=null;
   $('books').value=S.books;$('adbudget').value=S.ad;renderAgr();all();renderAcc();};
 </script>
 <div id="gate" class="gate" hidden><div class="card"><h3>الحاسبة للمديرة فقط</h3><p class="note" id="gateMsg">سجّلي الدخول من لوحة التحكم أولًا، ثم ارجعي هنا.</p><a class="btn" href="admin.html">لوحة التحكم</a></div></div>
 <script src="js/config.js"></script>
+<script src="js/agreement-default.js"></script>
 <script type="module" src="js/calc-cloud.js"></script>
 
 </body></html>
